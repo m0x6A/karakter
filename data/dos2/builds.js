@@ -1,0 +1,33 @@
+globalThis.DOS2_SOURCES = { sinner: { name: 'Honour Build series', by: 'Lost Sinner', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1172218140' } };
+globalThis.DOS2_BUILDS = (() => {
+  const set = (k, s) => ({ head: `${k}_head${s}`, chest: `${k}_chest${s}`, gloves: `${k}_gloves${s}`, belt: `${k}_belt${s}`, legs: `${k}_legs${s}`, boots: `${k}_boots${s}`, amulet: `${k}_amulet${s}` });
+  const gear = (k, all, by) => Object.fromEntries([1, 2, 3].map(s => [s, { ...set(k, s), ...all(s), ...by[s] }]));
+  const runes = (s, a, b, c) => s > 1 ? { boost1: a + s, boost2: b + s, boost3: c + s } : {};
+  const war = s => ({ ring1: 'war_ring' + s, ring2: 'wits_ring' + s }), cast = s => ({ ring1: 'school_ring' + s, ring2: 'wits_ring' + s });
+  const b = (id, n, name, role, split, stats, feats, civil, tip, g, alts) => ({ id, source: 'sinner', url: `https://steamcommunity.com/sharedfiles/filedetails/?id=${n}`, name, role, split, stats, feats, civil, tip, setup: [], alts, variants: [{ id: 'std', name: 'Standard', gear: g }] });
+  const thief = ['Thievery', 'Sneaking'], ours = ' The order of points is ours.';
+  const loot = (k, ...slots) => slots.map(x => `${k}_${x}3`);
+  return [
+    b('ls-archer', 1172218140, 'Archer “Eternal Hunter”', 'Physical damage, archer', 'Warfare 10, Huntsman 5, Ranged 4', 'Finesse 40, Wits 26', 'Glass Cannon, Executioner, Elemental Ranger, Hothead, All Skilled Up', thief,
+      'Shoot from high ground. Warfare comes before Ranged because it raises all physical damage. Learn Peace of Mind once an amulet rune gives you Pyrokinetic 1. Cloak and Dagger needs one more Scoundrel, from gear.',
+      gear('fin', s => ({ ...war(s), ...runes(s, 'war_weprune', 'fin_armrune', 'fire_amrune') }), { 1: { main: 'houndmaster', gloves: 'second_skin' }, 2: { main: 'vard', gloves: 'second_skin' }, 3: { main: 'bow3', gloves: 'second_skin', head: 'vo_charlen', chest: 'nazad', belt: 'last_one', boots: 'ruaney_boots', legs: 'ruaney_legs' } }), ['holind', 'darling', 'bow1', 'bow2', ...loot('fin', 'head', 'chest', 'gloves', 'belt', 'legs', 'boots')]),
+    b('ls-rogue', 1173316614, 'Rogue “Night Fury”', 'Physical damage, rogue', 'Warfare 10, Scoundrel 5, Polymorph 5', 'Finesse 40, Wits 23, Memory 18', 'Executioner, Mnemonic, Opportunist, Hothead, Glass Cannon', thief,
+      'Written for Sebille, but anyone can play it. Jump behind a target and stab it in the back. Turn enemies with broken armour into chickens: if they also have Rupture Tendons, running hurts them.',
+      gear('fin', s => ({ ...war(s), ...runes(s, 'war_weprune', 'fin_armrune', 'fire_amrune') }), { 1: { main: 'abstinence', off: 'chastity' }, 2: { main: 'terrorbite', off: 'venombite' }, 3: { main: 'domoh', off: 'dagger3', head: 'vo_charlen', chest: 'nazad', belt: 'last_one', boots: 'kallisteis', legs: 'ruaney_legs' } }), ['baran_fire', 'baran_elec', 'dagger1', 'dagger2', 'dagger3', ...loot('fin', 'head', 'chest', 'belt', 'legs', 'boots')]),
+    b('ls-knight', 1176733985, 'Knight “Dragon Slayer”', 'Physical damage, knockdowns', 'Warfare 10, Two-Handed 6, Polymorph 3', 'Strength 40, Wits 24, Memory 17', 'Executioner, Mnemonic, Opportunist, Hothead, Bigger and Better', thief,
+      'Go for the mages first: they have little physical armour, so they fall over quickly. Ask a caster to put Haste on you before the fight.',
+      gear('str', s => ({ ...war(s), ...runes(s, 'war_weprune', 'str_armrune', 'fire_amrune') }), { 1: { main: 'trippel', head: 'mask_str' }, 2: { main: 'hanal' }, 3: { main: 'voor', boots: 'vrogir', chest: 'dorav', amulet: 'rutoma' } }), ['falone', 'lohar', 'twohander1', 'twohander2', 'twohander3', ...loot('str', 'chest', 'boots', 'amulet')]),
+    b('ls-necro', 1179657481, 'Necromancer “Crimson Queen”', 'Physical damage, spells', 'Polymorph 5, Warfare 4, Necromancer 3', 'Intelligence 40, Memory 21, Wits 17', 'Executioner, Glass Cannon, Elemental Affinity, Savage Sortilege, Hothead', thief,
+      'Necromancer skills hit physical armour, so this pairs with archers and fighters. Fight on blood to pay less for them. Corpses are ammunition: teleport them where you need them.',
+      gear('int', s => ({ ...cast(s), ring1: 'ring_int', ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 1: { main: 'viper', off: 'carin' }, 2: { main: 'fang', off: 'amadio' }, 3: { main: 'stormblade', off: 'rancour', gloves: 'soft_touch', legs: 'luronta' } }), ['onehander1', 'onehander2', 'onehander3', 'mirror', 'shield1', 'shield2', 'shield3', 'school_ring1', 'school_ring2', 'school_ring3', ...loot('int', 'gloves', 'legs')]),
+    b('ls-wizard', 1179854587, 'Wizard “Scarlet Inquisitor”', 'Magic damage, fire and earth', 'Geomancer 6, Pyrokinetic 5, Polymorph 5', 'Intelligence 40, Memory 22, Wits 16', 'Glass Cannon, Elemental Affinity, Executioner, Savage Sortilege, Hothead', thief,
+      'Put oil or poison under your feet before the fight: they never run out, and your earth spells cost less there. Then set it alight and switch to fire.',
+      gear('int', s => ({ ...cast(s), ring1: 'ring_int', main: 'wand' + s, off: 'wand' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 3: { main: 'rancour', amulet: 'falone_girt' } }), ['wand3', 'chamore', 'school_ring1', 'school_ring2', 'school_ring3', 'int_amulet3']),
+    b('ls-battlemage', 1174316908, 'Battlemage “Old Demon King”', 'Magic damage, control', 'Aerotheurge 5, Geomancer 5, Pyrokinetic 5', 'Intelligence 40, Wits 21, Memory 17', 'Elemental Affinity, Torturer, Mnemonic, Savage Sortilege, All Skilled Up', thief,
+      'Written for the Red Prince. Go early, stop enemies with stuns and slows, then burn them. Collect fire resistance, because you stand in your own fire. The guide gives priorities, not levels.' + ours,
+      gear('int', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 2: { off: 'mirror' }, 3: { off: 'maflin' } }), ['shield2', 'shield3', 'amadio']),
+    b('ls-conjurer', 1518303306, 'Conjurer “All Mother”', 'Summons, party support', 'Summoning 10, Geomancer 4, Pyrokinetic 3', 'Constitution 30, Wits 26, Memory 22', 'Torturer, All Skilled Up, Mnemonic, The Pawn, Bigger and Better', ['Bartering', 'Lucky Charm'],
+      'Act first, cover the party in buffs and let the Incarnate take the hits. Get Summoning to 10 before anything else. We could only read part of this guide: talents and the end result are the author’s, the rest is ours.',
+      gear('con', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'con_armrune', 'fire_amrune') }), { 2: { main: 'chamore' }, 3: { main: 'chamore' } }), ['wand2', 'wand3']),
+  ];
+})();

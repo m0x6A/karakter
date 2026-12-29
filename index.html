@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Honour Mode planner</title>
+<meta name="claude:search" content="A phone-first companion for Honour Mode runs in Baldur's Gate 3, Divinity: Original Sin Enhanced Edition and Divinity: Original Sin 2. Tick off gear, level-ups and reminders while playing, plan several builds at once, see when two characters need the same item, and estimate each character's power now and by act. Night scene with a moon that fills as gear is found. Also called a BG3, D:OS or DOS2 party planner, build tracker or loot checklist.">
+<meta name="theme-color" content="#2b1024">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="sync" role="status" hidden></div>
+<main id="main"><p class="pad">Opening your runs…</p></main>
+<nav id="nav" aria-label="Sections"></nav>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data/bg3/items.js"></script>
+<script src="data/bg3/builds.js"></script>
+<script src="data/bg3/levels.js"></script>
+<script src="data/bg3/areas.js"></script>
+<script src="data/bg3/rules.js"></script>
+<script src="data/bg3/stats.js"></script>
+<script src="data/bg3/power.js"></script>
+<script src="data/dos/skills.js"></script>
+<script src="data/dos/levels.js"></script>
+<script src="data/dos/items.js"></script>
+<script src="data/dos/builds.js"></script>
+<script src="data/dos/route.js"></script>
+<script src="data/dos/power.js"></script>
+<script src="data/dos2/skills.js"></script>
+<script src="data/dos2/levels.js"></script>
+<script src="data/dos2/items.js"></script>
+<script src="data/dos2/builds.js"></script>
+<script src="data/dos2/route.js"></script>
+<script src="data/dos2/power.js"></script>
+<script src="src/core.js"></script>
+<script src="src/power.js"></script>
+<script src="src/power-bg3.js"></script>
+<script src="src/dos.js"></script>
+<script src="src/games.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
