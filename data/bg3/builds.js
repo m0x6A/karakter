@@ -1035,6 +1035,7 @@ globalThis.BG3_BUILDS = [
  },
  {
   "id": "gg-light-cleric",
+  "url": "https://ggcombo.com/en/games/bg3/builds/light-cleric-radiant-orb/",
   "name": "Radiating Orb Light Cleric",
   "split": "11 Light Cleric / 1 Wizard",
   "role": "Support, tank",
@@ -1098,6 +1099,7 @@ globalThis.BG3_BUILDS = [
  },
  {
   "id": "gg-throwzerker",
+  "url": "https://ggcombo.com/en/games/bg3/builds/berserker-thrower/",
   "name": "Berserker Thrower",
   "split": "5 Berserker / 4 Champion / 3 Thief",
   "role": "Thrower",
@@ -1152,6 +1154,7 @@ globalThis.BG3_BUILDS = [
  },
  {
   "id": "gg-moon-druid",
+  "url": "https://ggcombo.com/en/games/bg3/builds/moon-druid-tavern-brawler/",
   "name": "Tavern Brawler Moon Druid",
   "split": "11 Moon Druid / 1 War Cleric",
   "role": "Tank, shapeshifter",

@@ -1,4 +1,4 @@
-globalThis.DOS2_SOURCES = { sinner: { name: 'Honour Build series', by: 'Lost Sinner', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1172218140' }, silver: { name: '4-man Honor Mode: The Hybrid Team', by: 'Silverborn', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1250771507' } };
+globalThis.DOS2_SOURCES = { sinner: { name: 'Honour Build series', by: 'Lost Sinner', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1172218140' }, silver: { name: '4-Man Honor Mode: Best Balanced Hybrid Build', by: 'Silverborn', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1250771507' } };
 globalThis.DOS2_BUILDS = (() => {
   const set = (k, s) => ({ head: `${k}_head${s}`, chest: `${k}_chest${s}`, gloves: `${k}_gloves${s}`, belt: `${k}_belt${s}`, legs: `${k}_legs${s}`, boots: `${k}_boots${s}`, amulet: `${k}_amulet${s}` });
   // Where a unique replaces ordinary loot, the loot stays on as an alternative, in case someone else needs the unique.

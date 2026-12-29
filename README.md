@@ -6,6 +6,7 @@ Use it at https://m0x6a.github.io/karakter/.
 
 Phone first, no build step and no dependencies. Runs are saved in your own browser; use Runs, Copy backup to move one to another device. The same files also work as a Claude artifact, where runs sync through its private database.
 
+- `data/credits.js`: who made what. Every guide, original build author and location source belongs here; the app shows it under Runs.
 - `data/bg3/builds.js`: builds, with gear per act and alternatives. Copy an entry to add your own.
 - `data/bg3/items.js`: item slot, act, location and effect.
 - `data/bg3/rules.js`: story choices that gate items.
@@ -23,12 +24,16 @@ Phone first, no build step and no dependencies. Runs are saved in your own brows
 
 Run the tests with `node --test`.
 
-## Sources
+## Credits
 
-Gear lists come from Morgana Evelyn's Honour Mode Party Template, The Mindbreakers party guide by /u/boachl, GGCombo, and Tycor's Honour Mode builds on EIP Gaming; links are in the app footer. Item text is from [bg3.wiki](https://bg3.wiki), CC BY-SA 4.0, shortened; that text in `data/bg3/items.js` stays under the same licence.
+The builds are other players' work, retold in our own words. The full list, with links, is in [`data/credits.js`](data/credits.js) and in the app under Runs, Credits. Each build also names its author.
 
-Divinity: Original Sin builds come from Steam guides by DoomyDoom, jeminizero, anthony, ColorsFade and Kivan. Route, stones, skill tiers and recipes draw on Ordained, Mandragorin, hastore, gamepressure.com and Steam forum posts. All in our own words; links are in the app footer. Where a guide gives only the end result, the order of points is ours and the build says so. Locations of the Mystery Dye, Scope and Joshua Spice, and witchcraft book sellers, are not confirmed.
+Gear lists come from [Morgana Evelyn](https://www.youtube.com/@MorganaEvelyn)'s Honour Mode Party Template, [The Mindbreakers party guide](https://docs.google.com/document/d/1Lmfb4NAFMWrVoWpcj5ec6-LZ_GC9endYMePEF0llDS8/) by /u/boachl, [GGCombo](https://ggcombo.com/en/games/bg3/builds/), which names no individual authors, and [Tycor's Honour Mode builds](https://eip.gg/bg3/builds/honor-mode/) on EIP Gaming. Two of those guides credit someone else for the original: Curar for the Ice Sorcerer, and Prestigious_Juice341 for the Bardadin and for the party behind all four Mindbreakers builds. Item text is from [bg3.wiki](https://bg3.wiki), CC BY-SA 4.0, shortened; that text in `data/bg3/items.js` stays under the same licence.
 
-Original Sin 2 builds come from Lost Sinner's Honour Build series and Silverborn's Hybrid Team guide on Steam. Silverborn's guide gives no levels, so the order of points in those three builds is ours. Shadow Assassin is adapted to the Definitive Edition's limits. The Eldritch Blast Warlock's guide stops at level 2; the levels after that are ours. Quest order and unique items come from Steam guides, and fight tips and sellers from gamepressure.com; links are in the app footer. The battlemage guide gives priorities, not levels, so its level order is ours, and the app says so. Falone Scythe and Domoh Dumora locations come from a video summary on vortexgaming.io and from player reports on the Larian and Steam forums.
+Divinity: Original Sin builds come from Steam guides by DoomyDoom, jeminizero, anthony, ColorsFade and Kivan. Route, stones, skill tiers and recipes draw on Ordained, Mandragorin, hastore, gamepressure.com and Steam forum posts by Raze_Larian, ancientfire, Ssenkrad_II, jin69, Faultier, Blind Sith, eidolon232 and others. Where a guide gives only the end result, the order of points is ours and the build says so. Locations of the Mystery Dye, Scope and Joshua Spice, and witchcraft book sellers, are not confirmed.
+
+Original Sin 2 builds come from Lost Sinner's Honour Build series and Silverborn's Best Balanced Hybrid Build on Steam. Silverborn's guide gives no levels, so the order of points in those three builds is ours. Shadow Assassin is adapted to the Definitive Edition's limits. The Eldritch Blast Warlock's guide stops at level 2; the levels after that are ours. Quest order is from Lost Sinner's walkthrough. Unique items are from the Steam guides by Pavelo and core one, and the players they thank. Crafted skills are from Slothicopter's and Mellarius's crafting guides. Fight tips and sellers are from Agnes Adamus's guide on gamepressure.com. The battlemage guide gives priorities, not levels, so its level order is ours, and the app says so. The Falone Scythe location comes from a video by Só vou Salvar, through its summary on vortexgaming.io. Domoh Dumora comes from Amber Baal on the Steam forum and Ivan_Ho on the Larian forum.
+
+The typefaces are Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica) and Grenze Gotisch by Renata Polastri (Omnibus-Type).
 
 This is a fan project. It is not connected to Larian Studios.

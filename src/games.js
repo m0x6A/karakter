@@ -22,7 +22,6 @@ globalThis.GAMES = {
     look: { 'me-stealth-archer': ['ranged', '#b7a2ff'], 'me-sorcadin': ['main', '#ff9f8c'], 'me-ice-sorcerer': ['orb', '#9fe3ff'], 'me-tb-monk': ['gloves', '#ffd27a'], 'me-battle-master': ['main', '#e3d2d9'], 'me-frost-giant': ['head', '#8fc1ff'], 'me-bardadin': ['amulet', '#ff9ddb'], 'me-tempest-sorcerer': ['orb', '#c5b3ff'], 'gg-light-cleric': ['off', '#ffe9a3'], 'gg-throwzerker': ['head', '#ff8f7a'], 'gg-moon-druid': ['ring', '#9be59f'], 'mb-paladin': ['off', '#f5a3c0'], 'mb-bard-sorcerer': ['amulet', '#8fe6da'], 'mb-abjurer': ['orb', '#a9c7ff'], 'mb-warlock': ['main', '#c7f08f'], 'gg-bladesinger': ['main', '#b9c4ff'], 'gg-hexblade': ['off', '#d6a7ff'], 'gg-titan-bard': ['ranged', '#ffcf8a'], 'gg-dagger-bard': ['main', '#ff9ddb'], 'gg-blaster': ['orb', '#c7f08f'], 'ty-fire-sorlock': ['orb', '#ff8f7a'], 'ty-deathreaper': ['summon', '#a8b0bd'], 'ty-arcane-archer': ['ranged', '#9fe3ff'], 'ty-healer': ['amulet', '#ffe9a3'] },
     presets: [{ name: 'Morgana Evelyn’s party', builds: ['me-stealth-archer', 'me-sorcadin', 'me-ice-sorcerer', 'me-tb-monk'] }, { name: 'Party with a healer', text: 'A tougher front line, control from range, and someone to heal', builds: ['me-battle-master', 'ty-arcane-archer', 'ty-fire-sorlock', 'ty-healer'] }],
     why: 'It adds up what your level gives you and what your gear does: weapon damage, armour class, spell save DC, critical hits, conditions and so on. Each effect counts only as far as that build can use it.',
-    credit: 'Item effects and locations: <a href="https://bg3.wiki" target="_blank" rel="noopener">bg3.wiki</a>, CC BY-SA 4.0, shortened, retrieved 28 December 2026.',
   },
 };
 {
@@ -47,7 +46,6 @@ globalThis.GAMES = {
       { name: 'Marksman party', text: 'Two of anthony’s archers and Bairdotr, with Jahan crafting', builds: ['an-marksman', 'an-grenadier', 'an-bairdotr', 'dd-jahan'] },
     ],
     why: 'It adds up attributes, ability ranks, talents and skills from the level plan, then what your gear adds. Each counts only as far as that build can use it. It assumes you have learned the skills your level plan lists.',
-    credit: 'Route and danger notes: DoomyDoom, and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3779079025" target="_blank" rel="noopener">Ordained</a>. Skill tiers: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=676482493" target="_blank" rel="noopener">Mandragorin</a>. Honour advice: <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=548699053" target="_blank" rel="noopener">hastore</a>. Recipes and locations also from <a href="https://www.gamepressure.com/divinityoriginalsin/" target="_blank" rel="noopener">gamepressure.com</a> and Steam forum posts. Written in our own words, retrieved 29 December 2026.',
   };
 }
 {
@@ -74,6 +72,5 @@ globalThis.GAMES = {
       { name: 'Lone Wolf pair', text: 'Two characters with doubled points. Harder to recover if one goes down', builds: ['ls-godking', 'ls-shadow'] },
     ],
     why: 'It adds up attributes, ability ranks, talents and skills from the level plan, then what your gear adds. Each counts only as far as that build can use it. It assumes you have learned the skills your level plan lists.',
-    credit: 'Quest order: an <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1139237003" target="_blank" rel="noopener">Honour Mode walkthrough</a> on Steam. Unique items: the Steam guides for <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1116641051" target="_blank" rel="noopener">Fort Joy</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1137558702" target="_blank" rel="noopener">Reaper’s Coast</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1201193901" target="_blank" rel="noopener">Nameless Isle</a> and <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1203411742" target="_blank" rel="noopener">Arx</a>. Fight tips and sellers also from <a href="https://www.gamepressure.com/originalsinii/" target="_blank" rel="noopener">gamepressure.com</a>. Written in our own words, retrieved 29 December 2026. Many of these guides were written before the Definitive Edition.',
   };
 }
