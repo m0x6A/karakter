@@ -59,6 +59,7 @@ globalThis.DOS2_ROUTE = (() => {
     ['q-final', 'The last fight', '21', 'Your Source never runs out here. Hit Dallis with your biggest skills, then let the two sides fight each other.'],
   ]);
   add(3, 'Keep or collect', [
+    ['k-apport', 'An Apportation scroll', '', 'It pulls Domoh Dumora, the rogue’s dagger, out from under the stones by Arhu’s chambers.'],
     ['k-lessons', 'Academy lessons', '', 'Each lesson gives +5 to one attribute and takes 5 from another. Archers and rogues take Finesse, casters Intelligence or Memory, fighters Strength.'],
     ['k-sworn', 'Swornbreaker, last two parts', '', 'The hilt is in the Sallow Man’s war room. The blade is at the Arena of the One.'],
     ['k-paint', 'Unusual Painting', '', 'In the Thieves’ Guild under Arx. It opens the secret room in Kemm’s vault.'],

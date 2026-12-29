@@ -2,7 +2,6 @@
 globalThis.DOS2_ITEMS = (() => {
   const out = {};
   const u = (id, name, slot, act, area, where, fx, p, kind = '') => { out[id] = { name, slot, act, area, where: [where], fx, p, kind, rarity: 'legendary', label: 'One per run', generic: false }; };
-  const no = 'Location not confirmed: the Arx item guide only shows it in a video';
   const plain = 'A named weapon that is strong for its level. Our sources don’t list its bonuses, so compare it before you swap.';
   const F = 'Fort Joy', M = 'Hollow Marshes', D = 'Driftwood', R = 'Around Reaper’s Coast', N = 'Nameless Isle', A = 'Arx';
   // Fort Joy
@@ -40,11 +39,11 @@ globalThis.DOS2_ITEMS = (() => {
   u('ruaney_boots', 'Lord Ruaney’s Boots', 'boots', 3, A, 'In the Doctor’s basement, in a locked chest that opens when you cast Blood Rain. Another chest there holds Kvyn’s set, and opening one locks the other', '+7 Finesse, +10% air resistance.', { fin: 7, res: 1 });
   u('ruaney_legs', 'Lord Ruaney’s Britches', 'legs', 3, A, 'In the same chest as his boots. Cast Blood Rain on it', '+3 Wits, +2 Scoundrel, +6 initiative.', { wits: 3, ab: 2, init: 6 });
   u('kallisteis', 'Kallisteis Boots', 'boots', 3, A, 'Sold by Aravae, on the right after the bridge to the cathedral', '+3 Finesse, +2 Wits, +1 Scoundrel. Stops knockdown and crippling.', { fin: 3, wits: 2, ab: 1, imm: 3 });
-  u('domoh', 'Domoh Dumora', 'melee', 3, A, 'Exact spot not confirmed: the Arx item guide only shows it in a video. You need the Apportation skill to reach it', 'Dagger: +3 Finesse, +2 Wits, +2 Scoundrel, +1 Dual Wielding, 10% critical chance.', { fin: 3, wits: 2, ab: 3, crit: 2.5, wpn: 9 }, 'Daggers');
+  u('domoh', 'Domoh Dumora', 'melee', 3, A, 'By the dog’s basket on the balcony outside Arhu’s chambers. It lies under the stones, so cast Apportation. Some players found it on the grass below instead, at X 371, Y 443', 'Dagger: +3 Finesse, +2 Wits, +2 Scoundrel, +1 Dual Wielding, 10% critical chance.', { fin: 3, wits: 2, ab: 3, crit: 2.5, wpn: 9 }, 'Daggers');
   u('dorav', 'Dorav Rav', 'chest', 3, A, 'On the skeleton named Unknown in the Death Room under Lucian’s temple. You get there through the Path of Blood', '+5 Strength, +2 Finesse, +2 Constitution, +2 Warfare, +1 Polymorph and extra health.', { str: 5, con: 3.5, ab: 3, arm: 5 });
   u('rutoma', 'Rutoma Rivelleis', 'amulet', 3, A, 'Sold by Cat the Appraiser, bottom floor of Kemm’s mansion', '+5 Strength, +2 Polymorph, +1 Retribution, +20% earth resistance.', { str: 5, ab: 2, res: 1.5 });
   u('voor', 'Voor d’Lamas', 'melee', 3, A, 'Sold by Fionola, near X 275, Y 283', 'Two-handed mace, level 18 or 19: +3 Strength, +2 Warfare, +2 Constitution, 25% critical chance.', { str: 3, ab: 2, con: 2, crit: 6, wpn: 10 }, 'Two-handers');
-  u('falone', 'Falone Scythe', 'melee', 3, A, no, 'From level 20: +3 Strength, +2 Warfare, +1 Two-Handed, 20% critical chance.', { str: 3, ab: 3, crit: 5, wpn: 11 }, 'Two-handers');
+  u('falone', 'Falone Scythe', 'melee', 3, A, 'Held by the angel statue in the cathedral. You have to steal it: open the waypoint inside first, sneak in with your thief, then teleport out', 'From level 20: +3 Strength, +2 Warfare, +1 Two-Handed, 20% critical chance.', { str: 3, ab: 3, crit: 5, wpn: 11 }, 'Two-handers');
   u('soft_touch', 'Soft Touch', 'gloves', 3, A, 'Sold by an unarmed elf near X 330, Y 373, who also has Rancour', '+5 Intelligence, +5 Memory. Also grants a healing skill.', { int: 5, mem: 5 });
   u('luronta', 'Luronta Temva', 'legs', 3, A, 'Keyran, a merchant in the square. The guide warns it is very hard to get', '+2 to five attributes, +2 Aerotheurge, +10% air resistance.', { int: 2, con: 2, wits: 2, ab: 1, res: 1 });
   u('rancour', 'Rancour', 'melee', 3, A, 'Sold by an unarmed elf near X 330, Y 373', 'Dagger: +3 Wits, +3 Finesse, 25% critical chance. You need Finesse 14 to hold it, counting its own bonus.', { wits: 3, crit: 6.5, wpn: 3 }, 'Daggers');
