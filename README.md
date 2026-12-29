@@ -19,6 +19,8 @@ Phone first, no build step and no dependencies. Runs are saved in your own brows
 - `data/dos2/`: the same files for Original Sin 2.
 - `data/dos/{skills,items,builds,route,power}.js`: skills and sellers, gear, builds, the route checklist, and power judgement calls.
 
+- `sw.js` keeps the app on the device so it works offline, and `manifest.webmanifest` lets phones install it. After changing any app file, run `node tools/stamp.mjs`; otherwise installed copies keep the old version. A test catches it if you forget.
+
 Run the tests with `node --test`.
 
 ## Sources

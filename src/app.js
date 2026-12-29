@@ -56,6 +56,20 @@ catch { const r = newRun('First run', GAMES.bg3.presets[0].builds); r.durge = tr
 const run = () => { const r = S.runs.find(r => r.id === S.cur) || S.runs[0]; ({ G, P, W } = engine(r.game)); return r; };
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch { return false; } };
 
+/* ---------- installing ---------- */
+const canInstall = !window.claude && 'serviceWorker' in navigator && isSecureContext && /^https?:$/.test(location.protocol);
+const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let offline = false, installer = null;
+function installCard() {
+  if (!canInstall || !offline) return '';
+  if (installed()) return '<p class="s offline">Saved on this device. It opens without a connection.</p>';
+  const how = installer ? '<button class="btn wide" data-do="install">Add to home screen</button>'
+    : apple ? '<p>In Safari, tap Share, then Add to Home Screen. The new icon keeps its own runs, so use Copy backup here first and Paste backup there.</p>'
+    : '<p>Open your browser’s menu and choose Install or Add to home screen.</p>';
+  return `<section class="install"><h2>Use it like an app</h2><p class="s">It already opens without a connection in this browser.</p>${how}</section>`;
+}
+
 /* ---------- saving: a private database when hosted, this browser otherwise ---------- */
 let mode = 'local', col = null; const dirty = new Set(), busy = new Set();
 function banner(t, retry) { const b = $('#sync'); b.hidden = !t; b.innerHTML = t ? esc(t) + (retry ? ' <button class="btn" data-do="reload">Try again</button>' : '') : ''; }
@@ -194,7 +208,7 @@ function runs(r) {
   <div class="grid">${S.runs.map(x => { const L = need(x); return `<button class="row" id="r-${x.id}" data-run="${x.id}" aria-pressed="${x.id === r.id}" ${x.id === r.id ? 'style="outline:2px solid var(--ink)"' : ''}><span><b>${esc(x.name)}</b><small>${GAMES[x.game].short}, ${GAMES[x.game].tabs[x.act - 1]}. ${x.status}. ${found(x, L)} of ${L.length} found</small></span>${x.id === r.id ? '<span class="tag" style="flex:none">Open now</span>' : ''}</button>`; }).join('')}</div>
   <section class="list"><h2>${esc(r.name)}</h2><label class="f">Name<input type="text" id="rname" maxlength="60" value="${esc(r.name)}"></label><label class="f">Status<select id="status">${opts(STATUS.map(x => [x, x]), r.status)}</select></label>
   ${G.toggle ? `<div class="it row" style="border:0;padding:0"><div class="t"><span><b>${G.toggle.label}</b><span class="s">${G.toggle.text}</span></span></div>${tick('durge', r.durge, G.toggle.label, 'data-do="durge"')}</div>` : ''}
-  <div class="two"><button class="btn" data-do="backup">Copy backup</button><button class="btn" data-do="paste">Paste backup</button></div><button class="btn" data-do="delask">Delete this run</button><claude-share></claude-share></section>
+  <div class="two"><button class="btn" data-do="backup">Copy backup</button><button class="btn" data-do="paste">Paste backup</button></div><button class="btn" data-do="delask">Delete this run</button><claude-share></claude-share></section>${installCard()}
   <section><h2>How power is worked out</h2>${why()}</section>
   <section><h2>Where this comes from</h2><p class="s" style="margin-top:8px">Gear lists: ${Object.values(G.sources).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(', ')}. ${G.credit}</p></section></div>`;
 }
@@ -247,6 +261,7 @@ const DO = {
   upall() { change(() => { for (const m of run().members) m.level = Math.min(G.cap, m.level + 1); }, 'Everyone went up a level. Check Skills for new ones'); },
   durge() { change(() => { run().durge = !run().durge; }); }, new() { open({ t: 'new' }); }, delask() { open({ t: 'del' }); }, paste() { open({ t: 'paste' }); },
   delrun() { const n = run().name; close(); change(() => { S.runs = S.runs.filter(r => r.id !== S.cur); if (!S.runs.length) S.runs = [newRun('New run', [], run().game)]; S.cur = S.runs[0].id; }, `Deleted ${n}`); },
+  async install() { const p = installer; installer = null; await p?.prompt(); render(); },
   async backup() { open({ t: 'backup' }); $('#btext').select(); try { await navigator.clipboard.writeText($('#btext').value); toast('Backup copied'); } catch { /* the text is selected, ready to copy by hand */ } },
   reset() { const { i, k } = sheet; change(() => { delete run().members[i].over[run().act]?.[k]; }); close(); },
   remove() { const { i } = sheet, n = cur().name; close(); change(() => { run().members.splice(i, 1); }, `Removed ${n}`); },
@@ -305,5 +320,12 @@ document.addEventListener('submit', e => {
 $('#dlg').addEventListener('close', () => { sheet = null; });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (NAV.some(n => n[0] === h) && h !== view) go(h); });
 if (NAV.some(n => n[0] === location.hash.slice(1))) view = location.hash.slice(1);
+
+/* ---------- works offline and installs, on an ordinary website only ---------- */
+if (canInstall) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { offline = true; if (view === 'runs' && !sheet) render(); }).catch(() => {}));
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; if (view === 'runs' && !sheet) render(); });
+  addEventListener('appinstalled', () => { installer = null; if (view === 'runs' && !sheet) render(); });
+}
 render(); connect();
 }
