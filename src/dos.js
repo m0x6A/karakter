@@ -4,10 +4,11 @@
   const START = { Str: 5, Dex: 5, Int: 5, Con: 5, Spd: 5, Per: 5 };
   const GEAR = { str: 'Str', dex: 'Dex', int: 'Int', con: 'Con', spd: 'Spd', per: 'Per', fin: 'Fin', mem: 'Mem', wits: 'Wits' };
   function parse(text) {
-    const s = { attr: {}, ab: {}, tal: [], learn: [], note: '' };
+    const s = { attr: {}, ab: {}, tal: [], drop: [], learn: [], note: '' };
     for (const part of text.replace(/^-\s*/, '').split(';').map(x => x.trim()).filter(Boolean)) {
       const list = part.slice(2).split(',').map(x => x.trim());
       if (part.startsWith('T ')) s.tal.push(...list);
+      else if (part.startsWith('D ')) s.drop.push(...list);
       else if (part.startsWith('L ')) s.learn.push(...list);
       else if (part.startsWith('N ')) s.note = part.slice(2);
       else { const [, name, n] = part.match(/^(.+) (\d+)$/); if (ATTR[name]) s.attr[name] = +n; else s.ab[name] = +n; }
@@ -18,7 +19,7 @@
   function words(s, text) {
     if (!text) return 'Not with you yet|Joins at level 3';
     const pts = [...Object.entries(s.attr).map(([k, n]) => `${ATTR[k]} ${n}`), ...Object.entries(s.ab).map(([k, n]) => `${k} ${n}`)];
-    const rest = [s.tal.length && `Talent: ${s.tal.join(', ')}`, s.learn.length && `Learn: ${s.learn.join(', ')}`, s.note].filter(Boolean);
+    const rest = [s.tal.length && `Talent: ${s.tal.join(', ')}`, s.drop.length && `Drop the talent ${s.drop.join(', ')}`, s.learn.length && `Learn: ${s.learn.join(', ')}`, s.note].filter(Boolean);
     return `${pts.join(', ') || (s.tal.length ? s.tal.join(', ') : 'Save your points')}|${(pts.length || !s.tal.length ? rest : rest.slice(1)).join('. ') || 'Nothing else this level'}`;
   }
   function read(plans) {
@@ -29,7 +30,7 @@
   // Totals after `level` levels.
   function at(steps, level, start = START) {
     const t = { attr: { ...start }, ab: {}, tal: [], learn: [] };
-    for (const s of steps.slice(0, level)) { Object.assign(t.attr, s.attr); Object.assign(t.ab, s.ab); t.tal.push(...s.tal); t.learn.push(...s.learn); }
+    for (const s of steps.slice(0, level)) { Object.assign(t.attr, s.attr); Object.assign(t.ab, s.ab); t.tal = t.tal.filter(x => !s.drop.includes(x)).concat(s.tal); t.learn.push(...s.learn); }
     return t;
   }
 
@@ -71,6 +72,14 @@
     if (bs.length > room) out.push({ kind: 'party', items: [], text: lone ? `Each Lone Wolf costs a place, so this party can hold ${room}, not ${bs.length}.` : `A party holds 4 characters, not ${bs.length}.` });
     return out;
   }
+  const loneCheck = (run, byId) => run.members.length > 2 && run.members.some(m => byId[m.build].lone) ? [{ kind: 'party', items: [], text: `Lone Wolf only works in a party of one or two, and this one has ${run.members.length}.` }] : [];
+  // What a character should be by the end of a stage.
+  const milestone = (steps, cfg) => (build, s) => {
+    const start = cfg.start || START, t = at(steps[build], cfg.aim[s - 1], start), old = s > 1 ? at(steps[build], cfg.aim[s - 2], start).tal : [];
+    const top = (o, n, base = () => 0) => Object.entries(o).filter(([k, v]) => v > base(k)).sort((a, b) => b[1] - base(b[0]) - a[1] + base(a[0])).slice(0, n);
+    const tal = t.tal.filter(x => !old.includes(x));
+    return `${top(t.attr, 2, k => start[k]).map(([k, n]) => `${ATTR[k]} ${n}`).join(', ')}. ${top(t.ab, 3).map(([k, n]) => `${k} ${n}`).join(', ')}.${tal.length ? ` New talent${tal.length > 1 ? 's' : ''}: ${tal.join(', ')}.` : ''}`;
+  };
   const JOBS = [
     ['Healer', 'knows Regeneration', t => t.learn.includes('Regeneration'), 'Honour Mode needs Regeneration from the first fight.'],
     ['Teleporter', 'knows Teleportation', t => t.learn.includes('Teleportation'), 'Teleportation solves puzzles as well as fights.'],
@@ -88,7 +97,8 @@
     ['Magic damage', 'stuns, freezes, breaks magic armour', (t, b) => /Magic/.test(b.role), 'All-physical works well here: everyone breaks the same armour. Bring special arrows and scrolls for the few enemies that shrug it off.'],
     ['Teleporter', 'knows Teleportation', t => t.learn.includes('Teleportation'), 'Keep the Gloves of Teleportation. You need them for puzzles.'],
     ['Haste giver', 'knows Haste', t => t.learn.includes('Haste'), 'Buy Haste scrolls, or give someone Pyrokinetic 1 with an amulet rune.'],
-    ['Healer', 'heals and restores magic armour', t => t.learn.includes('Restoration'), 'None of these builds is a healer. Stock Restoration and Armour of Frost scrolls, which every guide here does.'],
+    ['Healer', 'heals and restores magic armour', t => t.learn.includes('Restoration'), 'Add the battle healer, or stock Restoration and Armour of Frost scrolls, which most guides here do.'],
+    ['Leader', 'has Leadership, which helps everyone nearby dodge and resist', t => t.ab.Leadership, 'A bonus, not a must.', true],
     ['Thief', 'puts civil points in Thievery', (t, b) => b.civil.includes('Thievery'), 'Stealing pays for skillbooks.', true],
     ['Trader', 'puts civil points in Bartering', (t, b) => b.civil.includes('Bartering'), 'Let one person do all the buying.', true],
     ['Lucky looter', 'puts civil points in Lucky Charm', (t, b) => b.civil.includes('Lucky Charm'), 'One person with Lucky Charm should open every container.', true],
@@ -97,5 +107,5 @@
     ['Animal talker', 'has Pet Pal', t => t.tal.includes('Pet Pal'), 'No guide here takes it. Think about it at level 1, then swap it out with the mirror after Fort Joy.'],
   ];
   const jobs = (steps, list = JOBS, builds = []) => run => list.map(([name, what, has, hint, one]) => ({ name, what, hint, one, who: run.members.flatMap((m, i) => has(at(steps[m.build], 99), builds.find(b => b.id === m.build)) ? [i] : []) }));
-  globalThis.Dos = { ATTR, read, at, model, partyChecks, jobs, JOBS2 };
+  globalThis.Dos = { ATTR, read, at, model, partyChecks, loneCheck, milestone, jobs, JOBS2 };
 })();

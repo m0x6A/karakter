@@ -15,6 +15,11 @@ globalThis.BG3_SOURCES = {
   "name": "The Mindbreakers party guide (April 2024)",
   "url": "https://docs.google.com/document/d/1Lmfb4NAFMWrVoWpcj5ec6-LZ_GC9endYMePEF0llDS8/",
   "by": "/u/boachl"
+ },
+ "tycor": {
+  "name": "Tycor’s Honour Mode builds on EIP Gaming",
+  "url": "https://eip.gg/bg3/builds/honor-mode/",
+  "by": "Tycor"
  }
 };
 globalThis.BG3_BUILDS = [
@@ -1427,6 +1432,579 @@ globalThis.BG3_BUILDS = [
    "Helmet_of_Arcane_Acuity",
    "Helldusk_Gloves",
    "Band_of_the_Mystic_Scoundrel"
+  ]
+ },
+ {
+  "id": "gg-bladesinger",
+  "name": "Bladesinger Paladin",
+  "split": "8 Bladesinging Wizard / 2 Vengeance Paladin / 2 Fighter",
+  "role": "Melee burst, caster",
+  "source": "ggcombo",
+  "url": "https://ggcombo.com/en/games/bg3/builds/bladesinger-paladin-shadow-blade/",
+  "page": null,
+  "stats": "Int 14+2, Dex 15+1, Con 14",
+  "feats": "Alert, Savage Attacker",
+  "elixir": "",
+  "setup": [],
+  "tip": "Start Bladesong first, then fight up close. Smites come at level 10. Shadow Blade with the Resonance Stone is a second plan for enemies that psychic damage can hurt.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "main": "Knife_of_the_Undermountain_King",
+      "chest": "Spidersilk_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ring2": "Strange_Conduit_Ring"
+     },
+     "2": {
+      "main": "Knife_of_the_Undermountain_King",
+      "chest": "Spidersilk_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ring2": "Strange_Conduit_Ring",
+      "boots": "Disintegrating_Night_Walkers",
+      "ring1": "Callous_Glow_Ring"
+     },
+     "3": {
+      "main": "Dolor_Amarus",
+      "chest": "Bhaalist_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ring2": "Strange_Conduit_Ring",
+      "boots": "Disintegrating_Night_Walkers",
+      "ring1": "Callous_Glow_Ring",
+      "head": "Diadem_of_Arcane_Synergy",
+      "cloak": "Cloak_of_Protection",
+      "gloves": "Craterflesh_Gloves",
+      "off": "Dolor_Amarus",
+      "ranged": "Vicious_Shortbow"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Amulet_of_Misty_Step",
+   "Ring_of_Protection",
+   "Evasive_Shoes",
+   "Caustic_Band",
+   "Sarevok's_Horned_Helmet",
+   "Spidersilk_Armour",
+   "Flawed_Helldusk_Gloves",
+   "Knife_of_the_Undermountain_King",
+   "Rhapsody"
+  ]
+ },
+ {
+  "id": "gg-hexblade",
+  "name": "Psychic Hexblade",
+  "split": "9 Hexblade Warlock / 3 Eldritch Knight",
+  "role": "Melee burst, control",
+  "source": "ggcombo",
+  "url": "https://ggcombo.com/en/games/bg3/builds/psychic-hexblade-ek/",
+  "page": null,
+  "stats": "Cha 15+2, Dex 15+1, Con 14",
+  "feats": "Alert, Savage Attacker",
+  "elixir": "",
+  "setup": [],
+  "tip": "Curse the main target, then Booming Blade and a normal hit. Cast Shadow Blade before the fight. Carry the Resonance Stone late in Act 2, but not against enemies who deal psychic damage.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "main": "Shadow_Blade_(weapon)",
+      "chest": "Adamantine_Scale_Mail",
+      "ring2": "Strange_Conduit_Ring"
+     },
+     "2": {
+      "main": "Shadow_Blade_(weapon)",
+      "chest": "Adamantine_Scale_Mail",
+      "ring2": "Strange_Conduit_Ring",
+      "ring1": "Risky_Ring",
+      "off": "Ketheric's_Shield"
+     },
+     "3": {
+      "main": "Shadow_Blade_(weapon)",
+      "chest": "Armour_of_Agility",
+      "ring2": "Strange_Conduit_Ring",
+      "ring1": "Risky_Ring",
+      "off": "Ketheric's_Shield",
+      "head": "Diadem_of_Arcane_Synergy",
+      "cloak": "Cloak_of_Protection",
+      "gloves": "Spellmight_Gloves",
+      "boots": "Disintegrating_Night_Walkers",
+      "amulet": "Amulet_of_Misty_Step",
+      "ranged": "Hellrider_Longbow"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Ring_of_Protection",
+   "Caustic_Band",
+   "Sentinel_Shield",
+   "Mask_of_Soul_Perception",
+   "Armour_of_Persistence",
+   "Flawed_Helldusk_Gloves",
+   "Bow_of_Awareness"
+  ]
+ },
+ {
+  "id": "gg-titan-bard",
+  "name": "Titanstring Bard",
+  "split": "10 Swords Bard / 2 Fighter",
+  "role": "Ranged burst, control",
+  "source": "ggcombo",
+  "url": "https://ggcombo.com/en/games/bg3/builds/titanstring-war-bard-10-2/",
+  "page": null,
+  "stats": "Dex 15+1, Cha 15+2, Con 14",
+  "feats": "Alert, Sharpshooter",
+  "elixir": "Any giant Strength, if the club is taken",
+  "setup": [],
+  "tip": "The bow adds Strength damage, so hold the club or drink a giant elixir. Hits build Arcane Acuity, then Hold Person rarely fails. In Act 3 the guide’s own test deals far more with The Dead Shot against heavy armour.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "main": "Club_of_Hill_Giant_Strength",
+      "off": "Knife_of_the_Undermountain_King",
+      "ranged": "Titanstring_Bow",
+      "chest": "Adamantine_Scale_Mail",
+      "boots": "Boots_of_Speed"
+     },
+     "2": {
+      "main": "Club_of_Hill_Giant_Strength",
+      "off": "Knife_of_the_Undermountain_King",
+      "ranged": "Titanstring_Bow",
+      "chest": "Adamantine_Scale_Mail",
+      "boots": "Boots_of_Speed",
+      "ring2": "Risky_Ring",
+      "head": "Helmet_of_Arcane_Acuity"
+     },
+     "3": {
+      "main": "Club_of_Hill_Giant_Strength",
+      "off": "Knife_of_the_Undermountain_King",
+      "ranged": "Titanstring_Bow",
+      "chest": "Armour_of_Agility",
+      "boots": "Boots_of_Speed",
+      "ring2": "Risky_Ring",
+      "head": "Helmet_of_Arcane_Acuity",
+      "cloak": "Cloak_of_Protection",
+      "gloves": "Gloves_of_Archery",
+      "amulet": "Amulet_of_Misty_Step",
+      "ring1": "Band_of_the_Mystic_Scoundrel"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "The_Dead_Shot",
+   "Gontr_Mael",
+   "Bow_of_the_Banshee",
+   "Spidersilk_Armour",
+   "Disintegrating_Night_Walkers",
+   "Ring_of_Protection",
+   "Marksmanship_Hat",
+   "Legacy_of_the_Masters",
+   "Caustic_Band",
+   "Rhapsody"
+  ]
+ },
+ {
+  "id": "gg-dagger-bard",
+  "name": "Dual-dagger Bard",
+  "split": "10 Swords Bard / 2 Vengeance Paladin",
+  "role": "Melee burst, crits",
+  "source": "ggcombo",
+  "url": "https://ggcombo.com/en/games/bg3/builds/swords-bard-paladin-ssb/",
+  "page": null,
+  "stats": "Dex 15+1, Cha 15+2, Con 15",
+  "feats": "Savage Attacker, Alert",
+  "elixir": "Cloud Giant Strength",
+  "setup": [],
+  "tip": "Your bonus action has three uses: Hex, Banishing Smite or the off-hand dagger. Pick one each turn. The Act 3 set is all about critical hits, with a Smite on top.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "main": "Knife_of_the_Undermountain_King",
+      "chest": "Spidersilk_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ranged": "Bow_of_the_Banshee"
+     },
+     "2": {
+      "main": "Shar's_Spear_of_Evening",
+      "chest": "Spidersilk_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ranged": "Bow_of_the_Banshee",
+      "gloves": "Flawed_Helldusk_Gloves",
+      "ring1": "Callous_Glow_Ring",
+      "ring2": "Strange_Conduit_Ring"
+     },
+     "3": {
+      "main": "Dolor_Amarus",
+      "chest": "Bhaalist_Armour",
+      "amulet": "Broodmother's_Revenge",
+      "ranged": "Vicious_Shortbow",
+      "gloves": "Craterflesh_Gloves",
+      "ring1": "Callous_Glow_Ring",
+      "ring2": "Strange_Conduit_Ring",
+      "head": "Sarevok's_Horned_Helmet",
+      "cloak": "Cloak_of_Protection",
+      "boots": "Boots_of_Persistence",
+      "off": "Dolor_Amarus"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Amulet_of_Misty_Step",
+   "Knife_of_the_Undermountain_King",
+   "Caustic_Band",
+   "Killer's_Sweetheart",
+   "Diadem_of_Arcane_Synergy",
+   "Armour_of_Agility",
+   "Flawed_Helldusk_Gloves",
+   "Disintegrating_Night_Walkers",
+   "Crimson_Mischief",
+   "Bow_of_the_Banshee"
+  ]
+ },
+ {
+  "id": "gg-blaster",
+  "name": "Eldritch Blast Warlock",
+  "split": "12 Fiend Warlock",
+  "role": "Ranged caster",
+  "source": "ggcombo",
+  "url": "https://ggcombo.com/en/games/bg3/builds/eldritch-warlock/",
+  "page": null,
+  "stats": "Cha 14+2, Con 13+1, Dex 14",
+  "feats": "+2 Cha, Alert, +2 Cha",
+  "elixir": "",
+  "setup": [],
+  "tip": "The simplest caster here: Eldritch Blast every turn, and spell slots for control. The guide covers gear for the whole run but levels only up to 2. Everything after that is ours.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "main": "The_Spellsparkler",
+      "chest": "Spidersilk_Armour"
+     },
+     "2": {
+      "main": "The_Spellsparkler",
+      "chest": "Potent_Robe",
+      "head": "Fistbreaker_Helm"
+     },
+     "3": {
+      "main": "Markoheshkir",
+      "chest": "Potent_Robe",
+      "head": "Hood_of_the_Weave"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Melf's_First_Staff",
+   "Robe_of_Exquisite_Focus",
+   "Fistbreaker_Helm",
+   "The_Spellsparkler"
+  ]
+ },
+ {
+  "id": "ty-fire-sorlock",
+  "name": "Fire Sorlock",
+  "split": "11 Red Draconic Sorcerer / 1 Fiend Warlock",
+  "role": "Caster burst, fire",
+  "source": "tycor",
+  "url": "https://eip.gg/bg3/builds/fire-sorlock/",
+  "page": null,
+  "stats": "Cha 15+2, Dex 15+1, Con 14",
+  "feats": "Dual Wielder, +2 Cha",
+  "elixir": "",
+  "setup": [],
+  "tip": "Scorching Ray and Fireball do the work. Scorching Ray also builds Arcane Acuity with the Act 2 hat, which makes your control spells land. If you are not a Halfling, take Elemental Adept: Fire at level 9.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "head": "The_Shadespell_Circlet",
+      "chest": "The_Protecty_Sparkswall",
+      "gloves": "Bracers_of_Defence",
+      "boots": "Boots_of_Stormy_Clamour",
+      "main": "The_Spellsparkler",
+      "off": "Melf's_First_Staff",
+      "ranged": "Bow_of_Awareness",
+      "amulet": "Necklace_of_Elemental_Augmentation"
+     },
+     "2": {
+      "head": "Hat_of_Fire_Acuity",
+      "chest": "The_Protecty_Sparkswall",
+      "gloves": "Bracers_of_Defence",
+      "boots": "Boots_of_Stormy_Clamour",
+      "main": "The_Spellsparkler",
+      "off": "Melf's_First_Staff",
+      "ranged": "Darkfire_Shortbow",
+      "amulet": "Necklace_of_Elemental_Augmentation"
+     },
+     "3": {
+      "head": "Hat_of_Fire_Acuity",
+      "chest": "Helldusk_Armour",
+      "gloves": "Spellmight_Gloves",
+      "boots": "Boots_of_Stormy_Clamour",
+      "main": "Markoheshkir",
+      "off": "Rhapsody",
+      "ranged": "Gontr_Mael",
+      "amulet": "Necklace_of_Elemental_Augmentation"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Hood_of_the_Weave",
+   "Birthright",
+   "Robe_of_Supreme_Defences",
+   "Incandescent_Staff",
+   "The_Dead_Shot",
+   "Bow_of_Awareness",
+   "Amulet_of_Misty_Step",
+   "Melf's_First_Staff",
+   "The_Spellsparkler"
+  ]
+ },
+ {
+  "id": "ty-deathreaper",
+  "name": "Deathreaper",
+  "split": "8 Death Cleric / 2 Necromancy Wizard / 2 Spores Druid",
+  "role": "Caster, necrotic",
+  "source": "tycor",
+  "url": "https://eip.gg/bg3/builds/deathreaper/",
+  "page": null,
+  "stats": "Wis 14+2, Con 15+1, Dex 14, Int 12",
+  "feats": "War Caster, Dual Wielder",
+  "elixir": "",
+  "setup": [],
+  "tip": "Three cantrips carry it. Use Bursting Sinew on low Dexterity, Toll the Dead on low Wisdom and Bone Chill on low armour. Aim for Cleric 6 before the Underdark. Hold any two hand crossbows as your ranged set.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "head": "Holy_Lance_Helm",
+      "chest": "Luminous_Armour",
+      "gloves": "Hellrider's_Pride",
+      "boots": "Boots_of_Striding",
+      "main": "Melf's_First_Staff",
+      "off": "Safeguard_Shield",
+      "amulet": "Periapt_of_Wound_Closure",
+      "ring1": "Ring_of_Protection",
+      "ring2": "The_Whispering_Promise"
+     },
+     "2": {
+      "head": "Holy_Lance_Helm",
+      "chest": "Luminous_Armour",
+      "gloves": "Luminous_Gloves",
+      "boots": "Boots_of_Striding",
+      "main": "The_Blood_of_Lathander",
+      "off": "Sentinel_Shield",
+      "amulet": "Amulet_of_Misty_Step",
+      "ring1": "Callous_Glow_Ring",
+      "ring2": "Ring_of_Mental_Inhibition",
+      "cloak": "Fleshmelter_Cloak"
+     },
+     "3": {
+      "head": "Hood_of_the_Weave",
+      "chest": "Armour_of_Agility",
+      "gloves": "Gloves_of_Dexterity",
+      "boots": "Helldusk_Boots",
+      "main": "Markoheshkir",
+      "off": "Staff_of_Cherished_Necromancy",
+      "amulet": "Amulet_of_the_Devout",
+      "ring1": "Coruscation_Ring",
+      "ring2": "Callous_Glow_Ring",
+      "cloak": "Cloak_of_the_Weave"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Sorrow",
+   "Hide_Armour_+2",
+   "Circlet_of_Mental_Anguish",
+   "Fistbreaker_Helm",
+   "Incandescent_Staff",
+   "Amulet_of_the_Harpers",
+   "Sunwalker's_Gift",
+   "Hat_of_the_Sharp_Caster",
+   "Gemini_Gloves",
+   "Fey_Semblance_Amulet",
+   "Spell_Savant_Amulet",
+   "Holy_Lance_Helm",
+   "Hellrider's_Pride"
+  ]
+ },
+ {
+  "id": "ty-arcane-archer",
+  "name": "Arcane Archer",
+  "split": "12 Arcane Archer Fighter",
+  "role": "Ranged, control",
+  "source": "tycor",
+  "url": "https://eip.gg/bg3/builds/arcane-deadeye/",
+  "page": null,
+  "stats": "Dex 14+2, Int 14+1, Con 14",
+  "feats": "+2 Dex, Sharpshooter, +2 Dex, Martial Adept",
+  "elixir": "",
+  "setup": [],
+  "tip": "One class, simple turns. Dexterity decides your damage; Intelligence decides how often the arrow effects work. The shield is only there for armour, because you shoot every turn.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "head": "Warped_Headband_of_Intellect",
+      "chest": "Hide_Armour_+2",
+      "gloves": "Gloves_of_Archery",
+      "boots": "Boots_of_Genial_Striding",
+      "off": "Safeguard_Shield",
+      "ranged": "The_Joltshooter",
+      "amulet": "Moondrop_Pendant",
+      "ring1": "Crusher's_Ring",
+      "ring2": "Ring_of_Protection"
+     },
+     "2": {
+      "head": "Helmet_of_Arcane_Acuity",
+      "chest": "Adamantine_Splint_Armour",
+      "gloves": "Gloves_of_Archery",
+      "boots": "Boots_of_Genial_Striding",
+      "off": "Sentinel_Shield",
+      "ranged": "The_Joltshooter",
+      "amulet": "Amulet_of_the_Harpers",
+      "ring1": "Crusher's_Ring",
+      "ring2": "Ring_of_Protection",
+      "cloak": "Cloak_of_Elemental_Absorption"
+     },
+     "3": {
+      "head": "Helmet_of_Arcane_Acuity",
+      "chest": "Helldusk_Armour",
+      "gloves": "Legacy_of_the_Masters",
+      "boots": "Boots_of_Genial_Striding",
+      "off": "Sentinel_Shield",
+      "ranged": "Gontr_Mael",
+      "amulet": "Amulet_of_the_Harpers",
+      "ring1": "Band_of_the_Mystic_Scoundrel",
+      "ring2": "Killer's_Sweetheart",
+      "cloak": "Cloak_of_Elemental_Absorption"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Bow_of_the_Banshee",
+   "The_Dead_Shot",
+   "Mask_of_Soul_Perception",
+   "Spiderstep_Boots",
+   "Glowing_Shield",
+   "Aberration_Hunters'_Amulet",
+   "Caustic_Band",
+   "Ring_of_Twilight",
+   "Ring_of_Regeneration",
+   "Titanstring_Bow",
+   "Abdel's_Trusted_Shield",
+   "Gloves_of_Archery",
+   "Hide_Armour_+2"
+  ]
+ },
+ {
+  "id": "ty-healer",
+  "name": "Pacifier",
+  "split": "6 Lore Bard / 4 Life Cleric / 2 Stars Druid",
+  "role": "Healer, support",
+  "source": "tycor",
+  "url": "https://eip.gg/bg3/builds/pacifier-amongst-pacifists/",
+  "page": null,
+  "stats": "Cha 14+2, Dex 15+1, Con 14, Wis 12",
+  "feats": "Alert, +2 Cha",
+  "elixir": "",
+  "setup": [],
+  "tip": "Healing also protects: Hellrider’s Pride and The Whispering Promise add a buff to everyone you heal. It is a support build, so the author doesn’t expect it to win Honour Mode alone.",
+  "variants": [
+   {
+    "id": "std",
+    "name": "Standard",
+    "gear": {
+     "1": {
+      "head": "Cap_of_Curing",
+      "chest": "Luminous_Armour",
+      "gloves": "Hellrider's_Pride",
+      "boots": "Boots_of_Aid_and_Comfort",
+      "main": "Corellon's_Grace",
+      "off": "Glowing_Shield",
+      "ranged": "Crossbow_of_Arcane_Force",
+      "amulet": "Amulet_of_Silvanus",
+      "ring1": "The_Whispering_Promise",
+      "ring2": "Ring_of_Salving"
+     },
+     "2": {
+      "head": "Cap_of_Curing",
+      "chest": "Dwarven_Splintmail",
+      "gloves": "Hellrider's_Pride",
+      "boots": "Evasive_Shoes",
+      "main": "Selûne's_Spear_of_Night",
+      "off": "Sentinel_Shield",
+      "ranged": "Crossbow_of_Arcane_Force",
+      "amulet": "Amulet_of_Silvanus",
+      "ring1": "Ring_of_Protection",
+      "ring2": "Ring_of_Salving",
+      "cloak": "Cloak_of_Protection"
+     },
+     "3": {
+      "head": "Helm_of_Balduran",
+      "chest": "Armour_of_Persistence",
+      "gloves": "The_Reviving_Hands",
+      "boots": "Evasive_Shoes",
+      "main": "Devotee's_Mace",
+      "off": "Viconia's_Walking_Fortress",
+      "ranged": "Crossbow_of_Arcane_Force",
+      "amulet": "Amulet_of_the_Devout",
+      "ring1": "Till_Death_Do_Us_Part",
+      "ring2": "Ring_of_Salving",
+      "cloak": "Cloak_of_Protection"
+     }
+    }
+   }
+  ],
+  "alts": [
+   "Wapira's_Crown",
+   "Hide_Armour_+2",
+   "Boots_of_Striding",
+   "Gloves_of_Belligerent_Skies",
+   "Jhannyl's_Gloves",
+   "Harold",
+   "Absolute's_Talisman",
+   "Cloak_of_Elemental_Absorption",
+   "Shield_of_Devotion",
+   "Adamantine_Shield",
+   "Callous_Glow_Ring",
+   "Coruscation_Ring",
+   "Birthright",
+   "Gemini_Gloves",
+   "Hellrider_Longbow",
+   "Amulet_of_Greater_Health",
+   "Spell_Savant_Amulet",
+   "Cap_of_Curing",
+   "The_Whispering_Promise",
+   "Boots_of_Aid_and_Comfort",
+   "Dwarven_Splintmail"
   ]
  }
 ];

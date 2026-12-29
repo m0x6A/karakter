@@ -1,6 +1,6 @@
 // Keeps the whole app on the device, so it opens without a connection. Each version is saved as one complete set.
 // VERSION is a fingerprint of the app's files. Run `node tools/stamp.mjs` after changing any of them; a test checks it.
-const VERSION = '50ae614d2aed', PREFIX = 'honour-planner-', APP = PREFIX + VERSION, FONTS = PREFIX + 'fonts';
+const VERSION = '0c0c3128172d', PREFIX = 'honour-planner-', APP = PREFIX + VERSION, FONTS = PREFIX + 'fonts';
 const isFont = u => /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
 
 // Fonts are a nicety: if they fail, the app still installs and uses the phone's own.

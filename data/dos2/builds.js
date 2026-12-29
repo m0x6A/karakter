@@ -1,10 +1,16 @@
-globalThis.DOS2_SOURCES = { sinner: { name: 'Honour Build series', by: 'Lost Sinner', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1172218140' } };
+globalThis.DOS2_SOURCES = { sinner: { name: 'Honour Build series', by: 'Lost Sinner', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1172218140' }, silver: { name: '4-man Honor Mode: The Hybrid Team', by: 'Silverborn', url: 'https://steamcommunity.com/sharedfiles/filedetails/?id=1250771507' } };
 globalThis.DOS2_BUILDS = (() => {
   const set = (k, s) => ({ head: `${k}_head${s}`, chest: `${k}_chest${s}`, gloves: `${k}_gloves${s}`, belt: `${k}_belt${s}`, legs: `${k}_legs${s}`, boots: `${k}_boots${s}`, amulet: `${k}_amulet${s}` });
-  const gear = (k, all, by) => Object.fromEntries([1, 2, 3].map(s => [s, { ...set(k, s), ...all(s), ...by[s] }]));
+  // Where a unique replaces ordinary loot, the loot stays on as an alternative, in case someone else needs the unique.
+  const spare = new Map();
+  const gear = (k, all, by) => {
+    const out = {}, alts = [];
+    for (const s of [1, 2, 3]) { const base = { ...set(k, s), ...all(s) }; out[s] = { ...base, ...by[s] }; for (const [slot, id] of Object.entries(by[s] || {})) if (base[slot] && base[slot] !== id) alts.push(base[slot]); }
+    spare.set(out, alts); return out;
+  };
   const runes = (s, a, b, c) => s > 1 ? { boost1: a + s, boost2: b + s, boost3: c + s } : {};
   const war = s => ({ ring1: 'war_ring' + s, ring2: 'wits_ring' + s }), cast = s => ({ ring1: 'school_ring' + s, ring2: 'wits_ring' + s });
-  const b = (id, n, name, role, split, stats, feats, civil, tip, g, alts) => ({ id, source: 'sinner', url: `https://steamcommunity.com/sharedfiles/filedetails/?id=${n}`, name, role, split, stats, feats, civil, tip, setup: [], alts, variants: [{ id: 'std', name: 'Standard', gear: g }] });
+  const b = (id, n, name, role, split, stats, feats, civil, tip, g, alts) => ({ id, source: id.startsWith('sb-') ? 'silver' : 'sinner', lone: feats.includes('Lone Wolf'), url: `https://steamcommunity.com/sharedfiles/filedetails/?id=${n}`, name, role, split, stats, feats, civil, tip, setup: [], alts: [...new Set([...alts, ...spare.get(g)])], variants: [{ id: 'std', name: 'Standard', gear: g }] });
   const thief = ['Thievery', 'Sneaking'], ours = ' The order of points is ours.';
   const loot = (k, ...slots) => slots.map(x => `${k}_${x}3`);
   return [
@@ -28,6 +34,24 @@ globalThis.DOS2_BUILDS = (() => {
       gear('int', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 2: { off: 'mirror' } }), ['shield2', 'shield3', 'amadio']),
     b('ls-conjurer', 1518303306, 'Conjurer “All Mother”', 'Summons, party support', 'Summoning 10, Geomancer 4, Pyrokinetic 3', 'Constitution 30, Wits 31, Memory 20', 'Torturer, All Skilled Up, Mnemonic, The Pawn, Bigger and Better', ['Bartering', 'Lucky Charm'],
       'Act first, cover the party in buffs and let the Incarnate take the hits. Get Summoning to 10 as fast as you can. Two of your best auras come from Source Orb runes, so you don’t need their skillbooks.',
+      gear('con', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'orb_weprune', 'con_armrune', 'orb_amrune') }), { 2: { main: 'chamore' }, 3: { main: 'chamore', chest: 'ruvola' } }), ['wand2', 'wand3', 'con_chest3']),
+    b('ls-elemental', 1523911964, 'Elemental archer “Second Sun”', 'Physical and magic damage, archer', 'Warfare 10, Ranged 5, Huntsman 2', 'Finesse 40, Wits 24', 'Glass Cannon, Arrow Recovery, Torturer, Executioner, Hothead', thief,
+      'Lives on special arrows, so buy or craft arrowheads and shafts after every level. Water then Static Cloud stuns a whole group. The guide asks a friend to cast Venom Coating on you.',
+      gear('fin', s => ({ ...war(s), main: 'bow' + s, ...runes(s, 'war_weprune', 'fin_armrune', 'fire_amrune') }), {}), ['vard', 'darling', 'holind', 'houndmaster']),
+    b('ls-godking', 1203858650, 'Lone Wolf knight “God King Slayer”', 'Physical damage, knockdowns', 'Warfare 10, Two-Handed 10, Scoundrel 8', 'Strength 40, Wits 40, Memory 30', 'Lone Wolf, Executioner, Hothead, Elemental Affinity, Savage Sortilege', ['Thievery', 'Bartering'],
+      'For a party of one or two. Jump on the mages first, and use Uncanny Evasion once they are dead. Enrage silences you, so cast everything else before it. Peace of Mind and Haste come from an amulet rune with Pyrokinetic.',
+      gear('str', s => ({ ...war(s), ...runes(s, 'war_weprune', 'str_armrune', 'fire_amrune') }), { 1: { main: 'trippel', head: 'mask_str' }, 2: { main: 'hanal' }, 3: { main: 'falone', boots: 'vrogir', chest: 'dorav', amulet: 'rutoma', gloves: 'kvyn', legs: 'luronta' } }), ['voor', 'lohar', 'twohander1', 'twohander2', 'twohander3', ...loot('str', 'chest', 'boots', 'amulet', 'gloves', 'legs')]),
+    b('ls-shadow', 1235374356, 'Lone Wolf rogue “Shadow Assassin”', 'Physical damage, rogue', 'Warfare 10, Scoundrel 10, Dual Wielding 10', 'Finesse 40, Wits 40, Constitution 36', 'Lone Wolf, Executioner, All Skilled Up, Bigger and Better, Hothead', ['Thievery', 'Bartering'],
+      'For a party of one or two. Stab from behind, then vanish with Chameleon Cloak. The guide was written for the older edition, which let Lone Wolf go past 40 and 10, so from level 8 the order of points is ours.',
+      gear('fin', s => ({ ...war(s), ...runes(s, 'war_weprune', 'fin_armrune', 'fire_amrune') }), { 1: { main: 'dagger1', off: 'dagger1', gloves: 'second_skin' }, 2: { main: 'dagger2', off: 'dagger2', gloves: 'second_skin' }, 3: { main: 'domoh', off: 'dagger3', gloves: 'second_skin', chest: 'nazad', boots: 'ruaney_boots', legs: 'ruaney_legs' } }), ['terrorbite', 'venombite', 'dagger1', 'dagger3', ...loot('fin', 'chest', 'gloves', 'legs', 'boots')]),
+    b('sb-healer', 1250771507, 'Battle healer', 'Healer, magic damage', 'Hydrosophist 10, Necromancer 8, Warfare 3', 'Intelligence 40, Wits 22', 'Elemental Affinity, Mnemonic, Stench, Savage Sortilege, Hothead', ['Persuasion', 'Loremaster'],
+      'The guide calls it the Paladin. Heals go to friends, and Necromancer hits heal you. Best on an elf, who can make their own blood to stand in. Skills and first three talents are from the guide.' + ours,
+      gear('int', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 1: { off: 'carin' }, 2: { off: 'amadio' } }), ['mirror', 'shield1', 'shield2']),
+    b('sb-tank', 1250771507, 'Shield knight', 'Physical damage, tank', 'Warfare 10, Single-Handed 6, Polymorph 3', 'Strength 40, Constitution 25', 'Executioner, Picture of Health, Opportunist, Hothead, Bigger and Better', ['Persuasion', 'Loremaster'],
+      'First in, and hard to move. Overpower knocks down anyone with less physical armour than you, so armour is also your weapon. Works best beside the battle healer. The first three talents are from the guide.' + ours,
+      gear('str', s => ({ ...war(s), main: 'sword' + s, off: 'shield' + s, ...runes(s, 'war_weprune', 'str_armrune', 'fire_amrune') }), { 1: { head: 'mask_str' }, 2: { off: 'mirror' }, 3: { off: 'maflin', chest: 'dorav', amulet: 'rutoma' } }), ['amadio', 'shield2', 'shield3', ...loot('str', 'chest', 'amulet')]),
+    b('sb-summoner', 1250771507, 'Support summoner', 'Summons, healing', 'Summoning 10, Leadership 5, one or two points in six schools', 'Wits 30, Constitution 29, Memory 19', 'All Skilled Up, Mnemonic, Stench, The Pawn, Bigger and Better', ['Bartering', 'Lucky Charm'],
+      'Summon, buff, and stay out of trouble: she never attacks. After Summoning 10, a point in each school buys its support skills. The first three talents are from the guide.' + ours,
       gear('con', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'orb_weprune', 'con_armrune', 'orb_amrune') }), { 2: { main: 'chamore' }, 3: { main: 'chamore', chest: 'ruvola' } }), ['wand2', 'wand3', 'con_chest3']),
   ];
 })();

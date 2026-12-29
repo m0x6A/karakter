@@ -102,3 +102,7 @@ dialog::backdrop{background:#0d040bcc}
 .gm{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-weight:700}
 .gm .btn{flex:none}.gm.tip{font-weight:500}
 .install{margin-top:28px}.install p{margin-top:6px}.install .btn{margin-top:12px}.offline{margin-top:24px}
+.arc{display:grid;gap:12px}.arc section{background:var(--bg);border-radius:16px;padding:14px 16px}.arc header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.arc header .pw{margin-left:auto}.arc h4{font-size:19px;font-weight:800}.arc p{margin-top:4px}.arc h5{font-size:15px;font-weight:800;color:var(--mint);margin-top:12px}
+.arc ul{list-style:none;padding:0;margin:0}.arc li{position:relative;padding:9px 0;border-bottom:1px solid var(--line)}.arc li:last-child{border:0;padding-bottom:0}.arc li>span{display:block}.arc .was{color:var(--soft);text-decoration:line-through;font-size:15px}.arc .ok{position:absolute;right:0;top:12px;width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--onmint);display:grid;place-items:center}.arc .ok svg{width:14px;height:14px}
+.arcb{margin-bottom:10px}
+.arc section{margin:0}.arc h4,.arc ul{margin:0}.arc h5{margin:12px 0 0}.arc header+.s{margin-top:4px}

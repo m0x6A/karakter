@@ -78,6 +78,22 @@ test('every located item falls in an area of its act', () => {
   for (const s of [1, 2]) { const odd = ids.filter(id => P.item(id).act === s && !P.item(id).generic && !BG3_AREAS[s].some(([, ks]) => ks.some(k => P.item(id).where[0].includes(k)))); assert.deepEqual([...new Set(odd)], []); }
 });
 
+test('the gear arc accounts for every item once, in every act', () => {
+  for (const b of BG3_BUILDS) for (const v of b.variants) P.arc({ build: b.id, variant: v.id, over: {} }).forEach((a, n) => {
+    const now = P.gear({ build: b.id, variant: v.id, over: {} }, a.stage), shown = [...a.change, ...a.upgrade, ...a.keep];
+    assert.deepEqual(shown.map(x => x.id).sort(), Object.values(now).filter(id => P.usable(id, a.stage)).sort(), `${b.id} ${a.stage}`);
+    if (!n) assert.ok(!a.keep.length && !a.drop.length && a.change.every(x => !x.from));
+    for (const x of a.change) assert.ok(x.until >= a.stage && x.until <= 3);
+  });
+});
+test('the arc shows a swap, what it replaces and how long gear lasts', () => {
+  const [one, two, three] = P.arc({ build: 'ty-fire-sorlock', over: {} });
+  assert.equal(one.change.find(x => x.slot === 'boots').until, 3);
+  assert.equal(one.change.find(x => x.slot === 'head').until, 1);
+  assert.deepEqual(two.change.map(x => [x.from, x.id]), [['The_Shadespell_Circlet', 'Hat_of_Fire_Acuity'], ['Bow_of_Awareness', 'Darkfire_Shortbow']]);
+  assert.ok(three.change.some(x => x.id === 'Markoheshkir' && x.from === 'The_Spellsparkler'));
+});
+
 const W = Power.create({ P, aim: BG3_POWER.aim, model: Bg3Power({ stats: BG3_STATS, levels: BG3_LEVELS, cfg: BG3_POWER }) });
 test('every guide loadout has a valid power that grows each act', () => {
   let top = 0;

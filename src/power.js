@@ -23,6 +23,7 @@
     each(p => { best = Math.max(best === 1 ? 0 : best, blend(p)); });
     const round = x => Math.max(1, Math.min(100, Math.round(x * 100)));
     const score = p => ({ d: round(p[0] / top[0]), c: round(p[1] / top[1]), s: round(p[2] / top[2]), all: round(blend(p) / best) });
+    const outfit = (build, stage, g) => score(raw(build, aim[stage - 1], only(g, stage)));
     const guideScore = (build, stage, variant) => { const vs = P.buildById[build].variants, v = vs.find(x => x.id === variant) || vs[0]; return score(raw(build, aim[stage - 1], only(v.gear[stage], stage))); };
 
     // Who really has what. Each item goes to as many people as there are copies, in party order.
@@ -57,7 +58,7 @@
         return [id, fine(m.build, lv, n) - base];
       }));
     }
-    return { AXES, aim, guideScore, planned, now, party, finds, swaps, loadouts, levelPoints, raw, top };
+    return { AXES, aim, outfit, guideScore, planned, now, party, finds, swaps, loadouts, levelPoints, raw, top };
   }
   globalThis.Power = { create };
 })();

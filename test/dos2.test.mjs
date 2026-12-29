@@ -17,8 +17,9 @@ test('DOS2 plans spend exactly what the game gives, and skills have their school
   for (const b of P.builds) for (let l = 1; l <= 21; l++) {
     const t = Dos.at(G.steps[b.id], l, DOS2_POWER.start), has = x => +t.tal.includes(x), at = `${b.id} level ${l}`;
     const attr = Object.values(t.attr).reduce((a, x) => a + x, 0) - 60, ab = Object.values(t.ab).reduce((a, x) => a + x, 0);
-    assert.equal(attr, 3 + 2 * (l - 1) + (t.ab.Polymorph || 0) + 2 * has('Bigger and Better') + 3 * has('Mnemonic'), `${at}: attributes`);
-    assert.equal(ab, 2 + (l - 1) + has('All Skilled Up'), `${at}: abilities`);
+    const poly = t.ab.Polymorph || 0, two = has('Lone Wolf') ? 2 : 1; // Lone Wolf doubles every point; the plans list Polymorph as points spent
+    assert.equal(attr, two * (3 + 2 * (l - 1) + poly + 2 * has('Bigger and Better') + 3 * has('Mnemonic')), `${at}: attributes`);
+    assert.equal((ab - poly) / two + poly, 2 + (l - 1) + has('All Skilled Up'), `${at}: abilities`);
     assert.equal(t.tal.length, 1 + (l >= 3) + (l >= 8) + (l >= 13) + (l >= 18), `${at}: talents`);
     assert.ok(t.tal.every(x => DOS2_POWER.talents[x]) && Math.max(...Object.values(t.attr)) <= 40 && Math.max(...Object.values(t.ab)) <= 10, at);
     assert.equal(new Set(t.learn).size, t.learn.length, `${at}: twice`);
@@ -30,6 +31,10 @@ test('shared Arx gear clashes, and the fix clears every pair', () => {
   for (const x of ['vo_charlen', 'nazad', 'last_one', 'ruaney_legs']) assert.ok(ids.includes(x), x);
   assert.ok(P.conflicts(run('ls-necro', 'ls-wizard'), 1).some(c => c.id === 'ring_int'));
   for (const a of P.builds) for (const b of P.builds) { const { run: x, changes } = P.resolve(run(a.id, b.id)); for (const s of S) assert.equal(P.conflicts(x, s).length, 0, `${a.id} + ${b.id}`); if (a !== b) assert.ok(changes.every(c => c.to), `${a.id} + ${b.id}: ${JSON.stringify(changes.filter(c => !c.to))}`); }
+});
+test('Lone Wolf builds warn in a party of three', () => {
+  const w = (...ids) => P.warnings(run(...ids)).filter(x => x.kind === 'party').length;
+  assert.equal(w('ls-godking', 'ls-shadow'), 0); assert.equal(w('ls-godking', 'ls-shadow', 'sb-healer'), 1); assert.equal(w('sb-tank', 'sb-healer', 'ls-archer', 'ls-elemental'), 0);
 });
 test('DOS2 route, sellers and jobs are filled in', () => {
   assert.equal(new Set(DOS2_ROUTE.map(x => x.key)).size, DOS2_ROUTE.length);

@@ -122,6 +122,26 @@
       return { run: next, changes };
     }
 
+    // One character's gear as a story: what is new in each stage, what it replaces, and how long it stays.
+    // Same name, newer version (random loot in the Divinity games) counts as an upgrade, not a change.
+    function arc(m) {
+      const at = STAGES.map(s => Object.fromEntries(Object.entries(gear(m, s)).filter(([, id]) => usable(id, s))));
+      return STAGES.map((stage, n) => {
+        const now = at[n], prev = at[n - 1] || {}, left = Object.values(now), out = { stage, change: [], upgrade: [], keep: [], drop: [] };
+        const stays = id => { const i = left.indexOf(id); if (i < 0) return false; left.splice(i, 1); return true; };
+        const gone = Object.fromEntries(Object.entries(prev).filter(([, id]) => !stays(id)));
+        const had = Object.values(prev);
+        for (const [slot] of slots) {
+          const id = now[slot], old = gone[slot]; if (!id) { if (old) out.drop.push({ slot, id: old }); continue; }
+          const i = had.indexOf(id); if (i >= 0) { had.splice(i, 1); out.keep.push({ slot, id }); if (old) out.drop.push({ slot, id: old }); continue; }
+          let last = stage; while (last < 3 && Object.values(at[last]).some(x => item(x).name === item(id).name)) last++;
+          const row = { slot, id, from: old || null, until: last };
+          (old && item(old).name === item(id).name ? out.upgrade : out.change).push(row);
+        }
+        return out;
+      });
+    }
+
     // Every item the party wears, who holds it in each act, and any act where it changes hands.
     function shopping(run) {
       const map = new Map();
@@ -136,7 +156,7 @@
       }
       return [...map.values()].sort((a, b) => (a.act || 9) - (b.act || 9) || (item(a.id).where[0] || '').localeCompare(item(b.id).where[0] || ''));
     }
-    return { slots, made, item, items, builds, buildById, usable, copies, fits, variantOf, planned, gear, uses, conflicts, forgeNeeds, warnings, resolve, shopping, twoHanded, forged };
+    return { slots, made, item, items, builds, buildById, usable, copies, fits, variantOf, planned, gear, uses, conflicts, forgeNeeds, warnings, resolve, shopping, arc, twoHanded, forged };
   }
   globalThis.Planner = { create, STAGES, SLOTS, FORGE_LIMIT };
 })();

@@ -34,7 +34,7 @@ globalThis.DOS2_ITEMS = (() => {
   u('stormblade', 'The Eternal Stormblade', 'melee', 3, N, 'In a cave guarded by Sentinels', '+3 Memory, +6 initiative, 15% critical chance.', { mem: 3, init: 6, crit: 3.8, wpn: 3 }, 'One-handers');
   u('vrogir', 'Knight of Vrogir Boots', 'boots', 3, N, 'On an orc’s body at the entrance to the armoury in the orc temple', '+3 Strength, +1 Two-Handed.', { str: 3, ab: 1, arm: 1 });
   u('vo_charlen', 'Vo Charlen', 'head', 3, A, 'Dorian Gall’s house. A button in the bedroom opens a trapdoor under the bed; the chest is on the left, by the poison barrels', '+5 Finesse, +3 Wits, +1 Huntsman, +2 Constitution. Stops charm and terror.', { fin: 5, wits: 3, ab: .8, con: 2, imm: 2 });
-  u('nazad', 'Nazad Hunola', 'chest', 3, A, 'In a chest in the basement under the old lady’s house', '+5 Finesse, +2 Scoundrel, +1 Huntsman.', { fin: 5, ab: 2.5, arm: 2 });
+  u('nazad', 'Nazad Hunola', 'chest', 3, A, 'In a chest in the basement under Sanguinia Tell’s house', '+5 Finesse, +2 Scoundrel, +1 Huntsman.', { fin: 5, ab: 2.5, arm: 2 });
   u('last_one', 'Last One Standing', 'belt', 3, A, 'Sold by Lord Omyt in Kemm’s mansion', '+4 Finesse, +5 Memory.', { fin: 4, mem: 5 });
   u('ruaney_boots', 'Lord Ruaney’s Boots', 'boots', 3, A, 'In the Doctor’s basement, in a locked chest that opens when you cast Blood Rain. Another chest there holds Kvyn’s set, and opening one locks the other', '+7 Finesse, +10% air resistance.', { fin: 7, res: 1 });
   u('ruaney_legs', 'Lord Ruaney’s Britches', 'legs', 3, A, 'In the same chest as his boots. Cast Blood Rain on it', '+3 Wits, +2 Scoundrel, +6 initiative.', { wits: 3, ab: 2, init: 6 });
@@ -50,6 +50,7 @@ globalThis.DOS2_ITEMS = (() => {
   u('falone_girt', 'Falone Girt', 'amulet', 3, A, 'In the golden chest at the front of the wrecked ship in the harbour', '+5 Intelligence, +1 Pyrokinetic, +1 Geomancer, 10% fire and poison resistance.', { int: 5, ab: 2, res: 1.5 });
   u('maflin', 'An Maflin', 'offhand', 3, A, 'Linder Kemm’s vault, by the altar in the secret room', '+5 Strength, +2 Constitution, +6 initiative, and grants Flay Skin. It reflected projectiles only before the Definitive Edition, so older guides overrate it for casters.', { str: 5, con: 2, init: 6, arm: 5 }, 'Shields');
   u('ruvola', 'Ruvola', 'chest', 3, A, 'Kemm’s vault, in the secret room behind the paintings of Lucian. It is in the chest on the left', '+2 Summoning, +2 Constitution, +2 Wits, extra health and 10% resistance to four elements. Hurts whoever hits you up close.', { ab: 2, con: 3.5, wits: 2, res: 3, arm: 3 });
+  u('kvyn', 'Kvyn’s Hands', 'gloves', 3, A, 'In the Doctor’s basement, in a locked chest that opens when you cast Blood Rain. Another chest there holds Lord Ruaney’s set, and opening one locks the other', '+7 Strength, +2 Two-Handed, +10% water resistance.', { str: 7, ab: 2, res: 1 });
 
   // Kinds of loot. The same bonus grows with the level of the item, so replace it often.
   const loot = (id, name, slot, fx, p, kind = '') => [1, 2, 3].forEach(n => { out[id + n] = { name, slot, act: n, area: 'Shops and loot', where: ['Random. Check traders again after every level'], fx, kind, p: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v * [1, 2, 3][n - 1]])), rarity: 'rare', label: 'Loot to watch for', generic: true }; });
@@ -68,6 +69,7 @@ globalThis.DOS2_ITEMS = (() => {
   loot('twohander', 'Two-hander with critical chance', 'melee', 'Critical chance, Strength or Two-Handed, with a rune slot. Upgrade every level or two.', { wpn: 3.8 }, 'Two-handers');
   loot('wand', 'Wand with Intelligence', 'melee', 'Your spells ignore weapon damage, so keep a wand with good bonuses for as long as you like.', { int: .8, crit: .8, wpn: 1 }, 'Wands');
   loot('onehander', 'One-hander with bonuses', 'melee', 'Look at the bonuses, not the damage: Necromancer skills ignore the weapon.', { ab: .5, crit: .7, wpn: 1 }, 'One-handers');
+  loot('sword', 'One-hander with Strength', 'melee', 'Sword, axe or mace. Strength, Single-Handed or critical chance, with a rune slot. Upgrade every level or two.', { wpn: 3, str: .5 }, 'One-handers');
   loot('shield', 'Shield with initiative or Constitution', 'offhand', 'Buy a new one every few levels: its armour is most of your protection.', { arm: 1.8, init: .7 }, 'Shields');
   const rune = (id, name, slot, fx, p) => [2, 3].forEach(n => { out[id + n] = { name, slot, act: n, area: 'Runes', where: ['Buy, find or craft it. Two of one size and Pixie Dust make the next size'], fx, kind: '', p: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v * (n - 1)])), rarity: 'uncommon', label: 'Rune', generic: true }; });
   for (const [k, n] of Object.entries(attr)) if (k !== 'con') rune(`${k}_armrune`, `Armour runes, ${n} frame`, 'boost2', `Each armour rune with this frame gives +2 or +3 ${n}, plus armour or resistance.`, { [k]: 3, res: .8 });
