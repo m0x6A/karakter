@@ -2,7 +2,7 @@
 globalThis.DOS2_ITEMS = (() => {
   const out = {};
   const u = (id, name, slot, act, area, where, fx, p, kind = '') => { out[id] = { name, slot, act, area, where: [where], fx, p, kind, rarity: 'legendary', label: 'One per run', generic: false }; };
-  const no = 'Location not confirmed. Check every trader and vault in Arx';
+  const no = 'Location not confirmed: the Arx item guide only shows it in a video';
   const plain = 'A named weapon that is strong for its level. Our sources don’t list its bonuses, so compare it before you swap.';
   const F = 'Fort Joy', M = 'Hollow Marshes', D = 'Driftwood', R = 'Around Reaper’s Coast', N = 'Nameless Isle', A = 'Arx';
   // Fort Joy
@@ -35,21 +35,22 @@ globalThis.DOS2_ITEMS = (() => {
   u('stormblade', 'The Eternal Stormblade', 'melee', 3, N, 'In a cave guarded by Sentinels', '+3 Memory, +6 initiative, 15% critical chance.', { mem: 3, init: 6, crit: 3.8, wpn: 3 }, 'One-handers');
   u('vrogir', 'Knight of Vrogir Boots', 'boots', 3, N, 'On an orc’s body at the entrance to the armoury in the orc temple', '+3 Strength, +1 Two-Handed.', { str: 3, ab: 1, arm: 1 });
   u('vo_charlen', 'Vo Charlen', 'head', 3, A, 'Dorian Gall’s house. A button in the bedroom opens a trapdoor under the bed; the chest is on the left, by the poison barrels', '+5 Finesse, +3 Wits, +1 Huntsman, +2 Constitution. Stops charm and terror.', { fin: 5, wits: 3, ab: .8, con: 2, imm: 2 });
-  u('nazad', 'Nazad Hunola', 'chest', 3, A, no, '+5 Finesse, +2 Scoundrel, +1 Huntsman.', { fin: 5, ab: 2.5, arm: 2 });
+  u('nazad', 'Nazad Hunola', 'chest', 3, A, 'In a chest in the basement under the old lady’s house', '+5 Finesse, +2 Scoundrel, +1 Huntsman.', { fin: 5, ab: 2.5, arm: 2 });
   u('last_one', 'Last One Standing', 'belt', 3, A, 'Sold by Lord Omyt in Kemm’s mansion', '+4 Finesse, +5 Memory.', { fin: 4, mem: 5 });
-  u('ruaney_boots', 'Lord Ruaney’s Boots', 'boots', 3, A, 'In a locked chest that opens when you cast Blood Rain on it', '+7 Finesse, +10% air resistance.', { fin: 7, res: 1 });
+  u('ruaney_boots', 'Lord Ruaney’s Boots', 'boots', 3, A, 'In the Doctor’s basement, in a locked chest that opens when you cast Blood Rain. Another chest there holds Kvyn’s set, and opening one locks the other', '+7 Finesse, +10% air resistance.', { fin: 7, res: 1 });
   u('ruaney_legs', 'Lord Ruaney’s Britches', 'legs', 3, A, 'In the same chest as his boots. Cast Blood Rain on it', '+3 Wits, +2 Scoundrel, +6 initiative.', { wits: 3, ab: 2, init: 6 });
   u('kallisteis', 'Kallisteis Boots', 'boots', 3, A, 'Sold by Aravae, on the right after the bridge to the cathedral', '+3 Finesse, +2 Wits, +1 Scoundrel. Stops knockdown and crippling.', { fin: 3, wits: 2, ab: 1, imm: 3 });
-  u('domoh', 'Domoh Dumora', 'melee', 3, A, no, 'Dagger: +3 Finesse, +2 Wits, +2 Scoundrel, +1 Dual Wielding, 10% critical chance.', { fin: 3, wits: 2, ab: 3, crit: 2.5, wpn: 9 }, 'Daggers');
-  u('dorav', 'Dorav Rav', 'chest', 3, A, no, '+5 Strength, +2 Finesse, +2 Constitution, +2 Warfare, +1 Polymorph and extra health.', { str: 5, con: 3.5, ab: 3, arm: 5 });
+  u('domoh', 'Domoh Dumora', 'melee', 3, A, 'Exact spot not confirmed: the Arx item guide only shows it in a video. You need the Apportation skill to reach it', 'Dagger: +3 Finesse, +2 Wits, +2 Scoundrel, +1 Dual Wielding, 10% critical chance.', { fin: 3, wits: 2, ab: 3, crit: 2.5, wpn: 9 }, 'Daggers');
+  u('dorav', 'Dorav Rav', 'chest', 3, A, 'On the skeleton named Unknown in the Death Room under Lucian’s temple. You get there through the Path of Blood', '+5 Strength, +2 Finesse, +2 Constitution, +2 Warfare, +1 Polymorph and extra health.', { str: 5, con: 3.5, ab: 3, arm: 5 });
   u('rutoma', 'Rutoma Rivelleis', 'amulet', 3, A, 'Sold by Cat the Appraiser, bottom floor of Kemm’s mansion', '+5 Strength, +2 Polymorph, +1 Retribution, +20% earth resistance.', { str: 5, ab: 2, res: 1.5 });
-  u('voor', 'Voor d’Lamas', 'melee', 3, A, 'Probably sold by Fionola, near X 275, Y 283. Not confirmed', 'Two-handed mace, level 18 or 19: +3 Strength, +2 Warfare, +2 Constitution, 25% critical chance.', { str: 3, ab: 2, con: 2, crit: 6, wpn: 10 }, 'Two-handers');
+  u('voor', 'Voor d’Lamas', 'melee', 3, A, 'Sold by Fionola, near X 275, Y 283', 'Two-handed mace, level 18 or 19: +3 Strength, +2 Warfare, +2 Constitution, 25% critical chance.', { str: 3, ab: 2, con: 2, crit: 6, wpn: 10 }, 'Two-handers');
   u('falone', 'Falone Scythe', 'melee', 3, A, no, 'From level 20: +3 Strength, +2 Warfare, +1 Two-Handed, 20% critical chance.', { str: 3, ab: 3, crit: 5, wpn: 11 }, 'Two-handers');
-  u('soft_touch', 'Soft Touch', 'gloves', 3, A, no, '+5 Intelligence, +5 Memory. Also grants a healing skill.', { int: 5, mem: 5 });
+  u('soft_touch', 'Soft Touch', 'gloves', 3, A, 'Sold by an unarmed elf near X 330, Y 373, who also has Rancour', '+5 Intelligence, +5 Memory. Also grants a healing skill.', { int: 5, mem: 5 });
   u('luronta', 'Luronta Temva', 'legs', 3, A, 'Keyran, a merchant in the square. The guide warns it is very hard to get', '+2 to five attributes, +2 Aerotheurge, +10% air resistance.', { int: 2, con: 2, wits: 2, ab: 1, res: 1 });
   u('rancour', 'Rancour', 'melee', 3, A, 'Sold by an unarmed elf near X 330, Y 373', 'Dagger: +3 Wits, +3 Finesse, 25% critical chance. You need Finesse 14 to hold it, counting its own bonus.', { wits: 3, crit: 6.5, wpn: 3 }, 'Daggers');
   u('falone_girt', 'Falone Girt', 'amulet', 3, A, 'In the golden chest at the front of the wrecked ship in the harbour', '+5 Intelligence, +1 Pyrokinetic, +1 Geomancer, 10% fire and poison resistance.', { int: 5, ab: 2, res: 1.5 });
-  u('maflin', 'An Maflin', 'offhand', 3, A, 'Linder Kemm’s vault, by the altar in the secret room', 'A shield that reflects projectiles. Throw Fireball at yourself and it goes off twice, so stack fire resistance.', { arm: 5, crit: 2, res: 1 }, 'Shields');
+  u('maflin', 'An Maflin', 'offhand', 3, A, 'Linder Kemm’s vault, by the altar in the secret room', '+5 Strength, +2 Constitution, +6 initiative, and grants Flay Skin. It reflected projectiles only before the Definitive Edition, so older guides overrate it for casters.', { str: 5, con: 2, init: 6, arm: 5 }, 'Shields');
+  u('ruvola', 'Ruvola', 'chest', 3, A, 'Kemm’s vault, in the secret room behind the paintings of Lucian. It is in the chest on the left', '+2 Summoning, +2 Constitution, +2 Wits, extra health and 10% resistance to four elements. Hurts whoever hits you up close.', { ab: 2, con: 3.5, wits: 2, res: 3, arm: 3 });
 
   // Kinds of loot. The same bonus grows with the level of the item, so replace it often.
   const loot = (id, name, slot, fx, p, kind = '') => [1, 2, 3].forEach(n => { out[id + n] = { name, slot, act: n, area: 'Shops and loot', where: ['Random. Check traders again after every level'], fx, kind, p: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v * [1, 2, 3][n - 1]])), rarity: 'rare', label: 'Loot to watch for', generic: true }; });
@@ -71,7 +72,9 @@ globalThis.DOS2_ITEMS = (() => {
   loot('shield', 'Shield with initiative or Constitution', 'offhand', 'Buy a new one every few levels: its armour is most of your protection.', { arm: 1.8, init: .7 }, 'Shields');
   const rune = (id, name, slot, fx, p) => [2, 3].forEach(n => { out[id + n] = { name, slot, act: n, area: 'Runes', where: ['Buy, find or craft it. Two of one size and Pixie Dust make the next size'], fx, kind: '', p: Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v * (n - 1)])), rarity: 'uncommon', label: 'Rune', generic: true }; });
   for (const [k, n] of Object.entries(attr)) if (k !== 'con') rune(`${k}_armrune`, `Armour runes, ${n} frame`, 'boost2', `Each armour rune with this frame gives +2 or +3 ${n}, plus armour or resistance.`, { [k]: 3, res: .8 });
-  rune('con_armrune', 'Armour runes, Venom', 'boost2', 'Poison resistance, so your own Geomancer surfaces hurt less.', { con: 1, res: 2 });
+  rune('con_armrune', 'Venom armour runes, Mystical frame', 'boost2', 'Each gives +1 Summoning and poison resistance.', { ab: 1, res: 1.5 });
+  rune('orb_weprune', 'Source Orb in the weapon', 'boost1', 'Grants Venomous Aura: poison damage on the whole party’s weapon hits, and on your summons.', { ab: 1 });
+  rune('orb_amrune', 'Source Orb in the amulet', 'boost3', 'Grants Evasive Aura, which makes everyone near you very hard to hit with weapons.', { res: 2 });
   rune('war_weprune', 'Masterwork weapon rune, Wits frame', 'boost1', 'More physical damage, and +2 or +3 Wits.', { wpn: 2, wits: 1.3 });
   rune('int_weprune', 'Flame weapon rune, Intelligence frame', 'boost1', 'The frame gives +2 or +3 Intelligence. That is what a caster wants from it.', { int: 1.4 });
   rune('fire_amrune', 'Flame amulet rune, Pyrokinetic frame', 'boost3', 'Critical chance, and +1 Pyrokinetic: enough to learn Haste and Peace of Mind.', { crit: 1.4, ab: .6 });

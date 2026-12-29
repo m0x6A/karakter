@@ -27,6 +27,6 @@ Gear lists come from Morgana Evelyn's Honour Mode Party Template, The Mindbreake
 
 Divinity: Original Sin builds come from Steam guides by DoomyDoom, jeminizero, anthony, ColorsFade and Kivan. Route, stones, skill tiers and recipes draw on Ordained, Mandragorin, hastore, gamepressure.com and Steam forum posts. All in our own words; links are in the app footer. Where a guide gives only the end result, the order of points is ours and the build says so. Locations of the Mystery Dye, Scope and Joshua Spice, and witchcraft book sellers, are not confirmed.
 
-Original Sin 2 builds come from Lost Sinner's Honour Build series on Steam. Quest order and unique items come from Steam guides, and fight tips and sellers from gamepressure.com; links are in the app footer. The conjurer's level order and the battlemage's are partly ours, and the app says so. Several Arx item locations are not confirmed.
+Original Sin 2 builds come from Lost Sinner's Honour Build series on Steam. Quest order and unique items come from Steam guides, and fight tips and sellers from gamepressure.com; links are in the app footer. The battlemage guide gives priorities, not levels, so its level order is ours, and the app says so. Two Arx items, Falone Scythe and Domoh Dumora, have no confirmed location.
 
 This is a fan project. It is not connected to Larian Studios.

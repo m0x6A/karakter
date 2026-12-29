@@ -62,7 +62,7 @@ globalThis.DOS2_ROUTE = (() => {
     ['k-lessons', 'Academy lessons', '', 'Each lesson gives +5 to one attribute and takes 5 from another. Archers and rogues take Finesse, casters Intelligence or Memory, fighters Strength.'],
     ['k-sworn', 'Swornbreaker, last two parts', '', 'The hilt is in the Sallow Man’s war room. The blade is at the Arena of the One.'],
     ['k-paint', 'Unusual Painting', '', 'In the Thieves’ Guild under Arx. It opens the secret room in Kemm’s vault.'],
-    ['k-bloodrain', 'Someone with Blood Rain', '', 'It opens Lord Ruaney’s chest, and the Path of Blood needs blood too.'],
+    ['k-bloodrain', 'Someone with Blood Rain', '', 'It opens Lord Ruaney’s chest in the Doctor’s basement, and the Path of Blood needs blood too.'],
     ['k-candles', 'Buy from Friel early', '', 'He is the only Polymorph trader we know of in Arx, and the candle choice in the Doctor’s quest can kill him.'],
   ]);
   return out;

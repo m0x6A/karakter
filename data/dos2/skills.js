@@ -10,7 +10,7 @@ globalThis.DOS2_SKILLS = (() => {
     Aerotheurge: ['Blinding Radiance|2,1.5,.5', 'Teleportation|1.5,4,1', 'Uncanny Evasion|0,0,3', 'Nether Swap|0,2.5,1', 'Superconductor|4.5,1,0', 'Closed Circuit|7,1,0', 'Thunderstorm|8,2,0', 'Evasive Aura|0,0,4|Huntsman|S'],
     Geomancer: ['Fossil Strike|2,1.5,0', 'Poison Dart|2,0,0', 'Fortify|0,0,2.5', 'Impalement|2.5,2,0', 'Poison Wave|3,0,1', 'Earthquake|3.5,3,0', 'Worm Tremor|2.5,4,0', 'Pyroclastic Eruption|8,1,0', 'Venomous Aura|2.5,0,0|Scoundrel|S'],
     Pyrokinetic: ['Searing Daggers|2.5,0,0', 'Ignition|2,0,0', 'Haste|1.5,1,.5', 'Fireball|3.5,0,0', 'Supernova|4,0,0', 'Laser Ray|3.5,0,0', 'Peace of Mind|1.5,.5,.5', 'Flaming Crescendo|4,0,0', 'Epidemic of Fire|6,.5,0'],
-    Summoning: ['Conjure Incarnate|3.5,1.5,2', 'Elemental Totem|2.5,.5,1', 'Power Infusion|2.5,1.5,1', 'Warp Infusion|2,1.5,1', 'Necrofire Infusion|3.5,1,0|Pyrokinetic|S'],
+    Summoning: ['Conjure Incarnate|3.5,1.5,2', 'Elemental Totem|2.5,.5,1', 'Power Infusion|2.5,1.5,1', 'Farsight Infusion|2.5,.5,1', 'Warp Infusion|2,1.5,1', 'Necrofire Infusion|3.5,1,0|Pyrokinetic|S'],
   };
   const out = {};
   for (const [school, list] of Object.entries(src)) for (const x of list) { const [name, p, also, s] = x.split('|'); out[name] = { school, p: p.split(',').map(Number), also, source: !!s }; }

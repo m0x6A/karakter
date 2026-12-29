@@ -25,9 +25,9 @@ globalThis.DOS2_BUILDS = (() => {
       gear('int', s => ({ ...cast(s), ring1: 'ring_int', main: 'wand' + s, off: 'wand' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 3: { main: 'rancour', amulet: 'falone_girt' } }), ['wand3', 'chamore', 'school_ring1', 'school_ring2', 'school_ring3', 'int_amulet3']),
     b('ls-battlemage', 1174316908, 'Battlemage “Old Demon King”', 'Magic damage, control', 'Aerotheurge 5, Geomancer 5, Pyrokinetic 5', 'Intelligence 40, Wits 21, Memory 17', 'Elemental Affinity, Torturer, Mnemonic, Savage Sortilege, All Skilled Up', thief,
       'Written for the Red Prince. Go early, stop enemies with stuns and slows, then burn them. Collect fire resistance, because you stand in your own fire. The guide gives priorities, not levels.' + ours,
-      gear('int', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 2: { off: 'mirror' }, 3: { off: 'maflin' } }), ['shield2', 'shield3', 'amadio']),
-    b('ls-conjurer', 1518303306, 'Conjurer “All Mother”', 'Summons, party support', 'Summoning 10, Geomancer 4, Pyrokinetic 3', 'Constitution 30, Wits 26, Memory 22', 'Torturer, All Skilled Up, Mnemonic, The Pawn, Bigger and Better', ['Bartering', 'Lucky Charm'],
-      'Act first, cover the party in buffs and let the Incarnate take the hits. Get Summoning to 10 before anything else. We could only read part of this guide: talents and the end result are the author’s, the rest is ours.',
-      gear('con', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'con_armrune', 'fire_amrune') }), { 2: { main: 'chamore' }, 3: { main: 'chamore' } }), ['wand2', 'wand3']),
+      gear('int', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'int_weprune', 'int_armrune', 'int_amrune') }), { 2: { off: 'mirror' } }), ['shield2', 'shield3', 'amadio']),
+    b('ls-conjurer', 1518303306, 'Conjurer “All Mother”', 'Summons, party support', 'Summoning 10, Geomancer 4, Pyrokinetic 3', 'Constitution 30, Wits 31, Memory 20', 'Torturer, All Skilled Up, Mnemonic, The Pawn, Bigger and Better', ['Bartering', 'Lucky Charm'],
+      'Act first, cover the party in buffs and let the Incarnate take the hits. Get Summoning to 10 as fast as you can. Two of your best auras come from Source Orb runes, so you don’t need their skillbooks.',
+      gear('con', s => ({ ...cast(s), main: 'wand' + s, off: 'shield' + s, ...runes(s, 'orb_weprune', 'con_armrune', 'orb_amrune') }), { 2: { main: 'chamore' }, 3: { main: 'chamore', chest: 'ruvola' } }), ['wand2', 'wand3', 'con_chest3']),
   ];
 })();
