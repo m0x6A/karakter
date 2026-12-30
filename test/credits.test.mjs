@@ -13,6 +13,7 @@ test('every build names an author and links to their guide', () => {
 test('original authors are named for builds a guide took from someone else', () => {
   const all = Object.values(GAMES).flatMap(G => G.engine.builds), byId = new Map(all.map(b => [b.id, b]));
   for (const [id, who] of Object.entries(CREDITS.origin)) { assert.ok(byId.has(id), id); assert.ok(CREDITS.bg3.some(c => c[0] === who), who); }
+  for (const id of CREDITS.community) assert.ok(byId.has(id) && !CREDITS.origin[id], id);
   for (const b of all) if (b.source === 'mindbreakers') assert.ok(CREDITS.origin[b.id], b.id);
 });
 test('credits are complete lines with safe links', () => {

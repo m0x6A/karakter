@@ -8,9 +8,13 @@ globalThis.CREDITS = (() => {
       'me-ice-sorcerer': 'Curar', 'me-bardadin': 'Prestigious_Juice341',
       'mb-paladin': 'Prestigious_Juice341', 'mb-bard-sorcerer': 'Prestigious_Juice341', 'mb-abjurer': 'Prestigious_Juice341', 'mb-warlock': 'Prestigious_Juice341',
     },
+    // Builds the guide itself calls a community classic, with no original author named.
+    community: ['me-tempest-sorcerer', 'me-sorcadin'],
     bg3: [
-      ['Curar', 'Original Ice Sorcerer, credited in Morgana Evelyn’s guide'],
-      ['Prestigious_Juice341', 'Original Bardadin, credited in Morgana Evelyn’s guide, and the Party Building Templates behind the Mindbreakers party'],
+      ['Curar', 'Original Ice Sorcerer, credited in Morgana Evelyn’s guide', 'https://docs.google.com/document/d/e/2PACX-1vRc-bXd0uzSxvB0ufNEg8k0o51egfjBxddBnqIeyuMtdzpywBu33vwlLMHIz6cGXm91_3yGnCcdTSMQ/pub'],
+      ['Prestigious_Juice341', 'Original Bardadin, credited in Morgana Evelyn’s guide', 'https://www.reddit.com/r/BG3Builds/comments/18pxoy9/honor_mode_102_smite_swords_bard_ssb_complete/'],
+      ['Prestigious_Juice341', 'Party Building Templates, behind the Mindbreakers party'],
+      ['The Baldur’s Gate 3 community', 'Tempest Sorcerer and Sorcadin: popular builds with no original author named. Ours follow Morgana Evelyn’s versions'],
       ['bg3.wiki contributors', 'Item effects and locations, CC BY-SA 4.0, shortened, retrieved 28 December 2026', 'https://bg3.wiki'],
     ],
     dos: [
