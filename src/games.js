@@ -1,4 +1,10 @@
 // One entry per game. A new game needs its own data folder, a power model and an entry here.
+// Finds the skills named in a piece of text: [[name, what it does], ...]. A key can list other spellings after "|". Longer names win.
+const explainer = about => {
+  const by = {}, E = Object.entries(about).map(([k, d]) => { const n = k.split('|'); for (const x of n) by[x] = [n[0], d]; return n; }).flat().sort((a, b) => b.length - a.length);
+  const re = new RegExp(`(?<![\\w’])(?:${E.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\w’])`, 'g');
+  return text => [...new Map((text.match(re) || []).map(x => by[x])).entries()];
+};
 globalThis.GAMES = {
   bg3: {
     name: 'Baldur’s Gate 3', short: 'BG3', mode: 'Honour Mode', cap: 12, max: 6,
@@ -15,7 +21,7 @@ globalThis.GAMES = {
       });
       return `${Object.entries(cls).map(([k, n]) => `${k} ${n}`).join(', ')}.${feats.length ? ` New feat${feats.length > 1 ? 's' : ''}: ${feats.join('; ')}.` : ''}`;
     },
-    levels: BG3_LEVELS, sources: BG3_SOURCES, areas: BG3_AREAS,
+    levels: BG3_LEVELS, explain: explainer(BG3_ABOUT), prof: BG3_PROF, sources: BG3_SOURCES, areas: BG3_AREAS,
     toggle: { key: 'durge', label: 'Dark Urge', text: 'Changes which items you can get' },
     setup: 'Whole party: camp set-up item',
     wiki: id => 'https://bg3.wiki/wiki/' + encodeURIComponent(id === 'Shadow_Blade_(weapon)' ? 'Shadow_Blade' : id), wikiName: 'bg3.wiki',
@@ -35,7 +41,7 @@ globalThis.GAMES = {
       twoHandedKinds: new Set(['Two-handers', 'Bows', 'Staves']), isForged: () => false, newestFirst: true, made: new Set(),
     },
     power: { aim: DOS_POWER.aim, model: Dos.model({ steps, cfg: DOS_POWER, skills: DOS_SKILLS }) },
-    milestone: Dos.milestone(steps, DOS_POWER), levels: text, steps, skills: DOS_SKILLS, jobs: Dos.jobs(steps), sources: DOS_SOURCES,
+    milestone: Dos.milestone(steps, DOS_POWER), levels: text, steps, skills: DOS_SKILLS, explain: explainer(DOS_ABOUT), jobs: Dos.jobs(steps), sources: DOS_SOURCES,
     seller: (name, act) => DOS_SOLD[name] || DOS_SELLERS[act]?.[DOS_SKILLS[name].school] || (act > 1 ? DOS_SELLERS.other : ''),
     areas: { 1: [['Landing beach'], ['Cyseal'], ['Orc beach'], ['Black Cove'], ['Homestead'], ['Crafting'], ['Shops and loot']], 2: [['Hiberheim'], ['Luculla Mines'], ['Homestead'], ['Crafting'], ['Shops and loot']], 3: [['Phantom Forest'], ['Homestead'], ['Crafting'], ['Shops and loot']] },
     setup: 'Whole party: swap it in to open chests',
@@ -60,7 +66,7 @@ globalThis.GAMES = {
       twoHandedKinds: new Set(['Two-handers', 'Bows', 'Crossbows']), isForged: () => false, newestFirst: true, made: new Set(),
     },
     power: { aim: DOS2_POWER.aim, model: Dos.model({ steps, cfg: DOS2_POWER, skills: DOS2_SKILLS }) },
-    milestone: Dos.milestone(steps, DOS2_POWER), levels: text, steps, skills: DOS2_SKILLS, jobs: Dos.jobs(steps, Dos.JOBS2, DOS2_BUILDS), sources: DOS2_SOURCES,
+    milestone: Dos.milestone(steps, DOS2_POWER), levels: text, steps, skills: DOS2_SKILLS, explain: explainer(DOS2_ABOUT), jobs: Dos.jobs(steps, Dos.JOBS2, DOS2_BUILDS), sources: DOS2_SOURCES,
     seller: (name, act) => crafted(name, DOS2_SKILLS[name]) || DOS2_SELLERS[act]?.[DOS2_SKILLS[name].school] || DOS2_SELLERS.other,
     areas: { 1: [['Fort Joy'], ['Hollow Marshes'], ['Shops and loot']], 2: [['Driftwood'], ['Around Reaper’s Coast'], ['Runes'], ['Shops and loot']], 3: [['Nameless Isle'], ['Arx'], ['Runes'], ['Shops and loot']] },
     setup: 'Whole party',

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-for (const f of ['items', 'builds', 'rules', 'levels', 'areas', 'stats', 'power']) await import(`../data/bg3/${f}.js`);
-for (const g of ['dos', 'dos2']) for (const f of ['skills', 'levels', 'items', 'builds', 'route', 'power']) await import(`../data/${g}/${f}.js`);
+for (const f of ['items', 'builds', 'rules', 'levels', 'about', 'areas', 'stats', 'power']) await import(`../data/bg3/${f}.js`);
+for (const g of ['dos', 'dos2']) for (const f of ['skills', 'about', 'levels', 'items', 'builds', 'route', 'power']) await import(`../data/${g}/${f}.js`);
 for (const f of ['core', 'power', 'power-bg3', 'dos', 'games']) await import(`../src/${f}.js`);
 const G = GAMES.dos2, P = Planner.create(G.engine), W = Power.create({ P, ...G.power }), S = [1, 2, 3];
 const run = (...ids) => ({ members: ids.map(build => ({ build, level: 1, over: {} })), copies: {}, got: {}, missed: {} });

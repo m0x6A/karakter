@@ -10,6 +10,7 @@ Phone first, no build step and no dependencies. Runs are saved in your own brows
 - `data/bg3/builds.js`: builds, with gear per act and alternatives. `instead` marks a build as another way to play the one it names. Copy an entry to add your own.
 - `data/bg3/items.js`: item slot, act, location and effect.
 - `data/bg3/rules.js`: story choices that gate items.
+- `data/{bg3,dos,dos2}/about.js`: one short description for every spell, feat and skill, shown with the level plans. The BG3 file also holds the skills each guide says to train.
 - `data/bg3/levels.js`: what to pick at each level. `data/bg3/areas.js`: how locations group on the checklist.
 - `src/power.js`: the power estimate. `data/bg3/power.js` holds its judgement calls (class features, feats, how each build uses gear); `data/bg3/stats.js` holds item effects as numbers. A new build needs an entry in `power.js` too.
 - `src/core.js`: conflict checks, the resolver, and `arc`, which turns a build's gear per act into start with, change, keep and take off (no DOM). `src/app.js`: the interface.

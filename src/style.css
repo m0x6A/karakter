@@ -107,3 +107,4 @@ dialog::backdrop{background:#0d040bcc}
 .arcb{margin-bottom:10px}
 .arc section{margin:0}.arc h4,.arc ul{margin:0}.arc h5{margin:12px 0 0}.arc header+.s{margin-top:4px}
 #credits h3{margin-top:20px}.cred{list-style:none;padding:0;margin:4px 0 0}.cred li{padding:10px 0;border-bottom:1px solid var(--line)}.cred li:last-child{border:0}.cred a{overflow-wrap:anywhere;padding:5px 0}.cred .s{display:flex;flex-wrap:wrap;column-gap:16px}
+.what{margin-top:4px}.what summary{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.what p{margin:0 0 10px;font-weight:400}
