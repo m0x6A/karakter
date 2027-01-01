@@ -8,6 +8,8 @@ globalThis.CREDITS = (() => {
       'me-ice-sorcerer': 'Curar', 'me-bardadin': 'Prestigious_Juice341',
       'mb-paladin': 'Prestigious_Juice341', 'mb-bard-sorcerer': 'Prestigious_Juice341', 'mb-abjurer': 'Prestigious_Juice341', 'mb-warlock': 'Prestigious_Juice341',
     },
+    // Builds whose author names a big influence, without it being the same build.
+    inspired: { 'gs-bardadin': 'Prestigious_Juice341', 'gs-giant-thrower': 'Morgana Evelyn' },
     // Builds the guide itself calls a community classic, with no original author named.
     community: ['me-tempest-sorcerer', 'me-sorcadin'],
     bg3: [
@@ -15,6 +17,7 @@ globalThis.CREDITS = (() => {
       ['Prestigious_Juice341', 'Original Bardadin, credited in Morgana Evelyn’s guide', 'https://www.reddit.com/r/BG3Builds/comments/18pxoy9/honor_mode_102_smite_swords_bard_ssb_complete/'],
       ['Prestigious_Juice341', 'Party Building Templates, behind the Mindbreakers party'],
       ['The Baldur’s Gate 3 community', 'Tempest Sorcerer and Sorcadin: popular builds with no original author named. Ours follow Morgana Evelyn’s versions'],
+      ['Kastorex and Rachel', 'Ability score advice, thanked in zanuffas’s monk guide'],
       ['bg3.wiki contributors', 'Item effects and locations, CC BY-SA 4.0, shortened, retrieved 28 December 2026', 'https://bg3.wiki'],
     ],
     dos: [

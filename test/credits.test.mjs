@@ -19,3 +19,13 @@ test('original authors are named for builds a guide took from someone else', () 
 test('credits are complete lines with safe links', () => {
   for (const k of [...Object.keys(GAMES), 'app']) for (const [who, what, url] of CREDITS[k]) { assert.ok(who && what); if (url) assert.match(url, /^https:\/\//); }
 });
+test('every Morgana Evelyn build has an alternative that uses mostly other gear', () => {
+  const B = BG3_BUILDS, P = Planner.create(GAMES.bg3.engine);
+  for (const b of B.filter(b => b.source === 'morgana')) assert.ok(B.some(x => x.instead === b.id), b.id);
+  for (const x of B.filter(x => x.instead)) {
+    assert.ok(P.buildById[x.instead] && !P.buildById[x.instead].instead, x.id);
+    const a = new Set(Object.values(x.variants[0].gear[3])), c = Object.values(P.buildById[x.instead].variants[0].gear[3]).filter(i => a.has(i));
+    assert.ok(c.length <= a.size / 2, `${x.id} shares ${c}`);
+  }
+  for (const id of Object.keys(CREDITS.inspired)) assert.ok(P.buildById[id], id);
+});

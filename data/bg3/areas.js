@@ -1,6 +1,6 @@
 // Groups item locations into the areas you travel through. First match wins; order is display order.
 globalThis.BG3_AREAS = {
-  1: [['Camp', ['Campsite']], ['Goblin Camp', ['Goblin Camp', 'Shattered Sanctum', 'Worg Pens', 'Defiled Temple']], ['Grymforge', ['Adamantine Forge', 'Abandoned Refuge', 'Grymforge']],
+  1: [['Nautiloid', ['Nautiloid', 'Helm', 'Transponder']], ['Camp', ['Campsite']], ['Goblin Camp', ['Goblin Camp', 'Shattered Sanctum', 'Worg Pens', 'Defiled Temple']], ['Grymforge', ['Adamantine Forge', 'Abandoned Refuge', 'Grymforge']],
     ['Underdark', ['Ebonlake', 'Arcane Tower', 'Selûnite Outpost', 'Underdark', 'Myconid']], ['Crèche Y’llek', ['Crèche', 'Inquisitor']], ['Rosymorn Monastery', ['Rosymorn']],
     ['Forest', ['Owlbear Nest']], ['Emerald Grove', ['Emerald Grove', 'Hidden Vault', 'The Hollow', 'Inner Sanctum', 'Tiefling Hideout', 'Secluded Chamber', 'Sacred Pool', 'Druid Grove', 'Underground Passage']], ['Ravaged Beach', ['Ravaged Beach', 'Dank Crypt']], ['Blighted Village', ['Blighted Village', 'Whispering Depths', 'Apothecary']],
     ['Risen Road', ['Waukeen', 'Zhentarim', 'Risen Road', 'Toll']], ['Sunlit Wetlands', ['Decrepit Sanctuary', 'Wetlands', 'Teahouse', 'Overgrown', 'Putrid']]],
